@@ -1,0 +1,201 @@
+{
+ "headline": {
+  "opus_dime": 85.6,
+  "opus_leaderboard": 79.3,
+  "best_entry": 83.7,
+  "best_entry_name": "Claude Fable 5.2",
+  "deepseek_dime": 76.7,
+  "deepseek_leaderboard": 67.8,
+  "rounds": 24,
+  "problems": 90,
+  "src": "Abstract; Results 'DiME pushes frontier models'; Fig. 1c"
+ },
+ "benchmarks": {
+  "rows": [
+   {
+    "name": "AzBioBench",
+    "group": "agentic",
+    "none": 49.5,
+    "ace": 44.0,
+    "rb": 48.7,
+    "dime": 61.6
+   },
+   {
+    "name": "LAB-Bench 2 SeqQA2",
+    "group": "agentic",
+    "none": 59.2,
+    "ace": 62.3,
+    "rb": 64.0,
+    "dime": 65.8
+   },
+   {
+    "name": "BixBench-50",
+    "group": "agentic",
+    "none": 75.0,
+    "ace": 60.0,
+    "rb": 88.1,
+    "dime": 89.6
+   },
+   {
+    "name": "S2D",
+    "group": "single call",
+    "none": 57.2,
+    "ace": 70.2,
+    "rb": 61.6,
+    "dime": 98.7
+   },
+   {
+    "name": "USPTO-50k",
+    "group": "single call",
+    "none": 44.1,
+    "ace": 50.4,
+    "rb": 40.7,
+    "dime": 69.4
+   },
+   {
+    "name": "HLE",
+    "group": "single call",
+    "none": 9.4,
+    "ace": 10.5,
+    "rb": 12.3,
+    "dime": 13.3
+   }
+  ],
+  "src": "Fig. 2a"
+ },
+ "harness_models": {
+  "rows": [
+   {
+    "name": "K-Dense + DeepSeek V4 Flash",
+    "start": 11.8,
+    "end": 29.4
+   },
+   {
+    "name": "Terminus 2 + DeepSeek V4 Flash",
+    "start": 17.6,
+    "end": 29.4
+   },
+   {
+    "name": "Claude Code + Sonnet 5.5",
+    "start": 29.4,
+    "end": 35.3
+   },
+   {
+    "name": "Terminus 2 + GPT-6 Sol",
+    "start": 23.5,
+    "end": 41.2
+   },
+   {
+    "name": "Terminus 2 + Sonnet 5.5",
+    "start": 29.4,
+    "end": 41.2
+   },
+   {
+    "name": "Claude Code + Opus 5.5",
+    "start": 52.9,
+    "end": 58.8
+   }
+  ],
+  "src": "Fig. 2b; Supp. Table S1 (+5.9 to +17.6)"
+ },
+ "transfer": {
+  "rows": [
+   {
+    "name": "K-Dense + DeepSeek V4 Flash",
+    "gain": 29
+   },
+   {
+    "name": "Terminus 2 + DeepSeek V4 Flash",
+    "gain": 29
+   },
+   {
+    "name": "Terminus 2 + GPT-6 Sol",
+    "gain": 29
+   },
+   {
+    "name": "Claude Code + Sonnet 5.5",
+    "gain": 18
+   },
+   {
+    "name": "Terminus 2 + Sonnet 5.5",
+    "gain": 18
+   }
+  ],
+  "src": "Fig. 2c (row C+O)"
+ },
+ "memory": {
+  "principles": 2300,
+  "checks": 1642,
+  "methods": 658,
+  "held": 265,
+  "auc": 0.86,
+  "src": "Supp. 'What the retained principles encode'; Fig. 3c"
+ },
+ "curation": {
+  "rounds": 30,
+  "tasks": 458,
+  "gap": 8.4,
+  "gap_lo": 6.2,
+  "gap_hi": 10.7,
+  "mem_dime_M": 0.22,
+  "mem_nocur_M": 5.97,
+  "ratio": 27,
+  "src": "Results 'How DiME builds'; Fig. 3e-g"
+ },
+ "crohns": {
+  "tutorials": "34 + 68",
+  "store": 89,
+  "store_tutorial": 47,
+  "store_own": 42,
+  "cells_M": 1.86,
+  "labels": 32,
+  "agreement": 61.4,
+  "experts": 4,
+  "questions": 9,
+  "preferred": 67,
+  "patients": "3,000",
+  "targets": [
+   {
+    "gene": "SPP1",
+    "cell": "myeloid",
+    "cell_label": "myeloid cells",
+    "spatial": 10.21,
+    "bulk": -0.03,
+    "bulk_sig": false
+   },
+   {
+    "gene": "IL1B",
+    "cell": "myeloid",
+    "cell_label": "myeloid cells",
+    "spatial": 6.28,
+    "bulk": 1.17,
+    "bulk_sig": true
+   },
+   {
+    "gene": "CXCL8",
+    "cell": "myeloid",
+    "cell_label": "myeloid cells",
+    "spatial": 7.66,
+    "bulk": 1.77,
+    "bulk_sig": true
+   },
+   {
+    "gene": "IL11",
+    "cell": "FAS",
+    "cell_label": "fistula-associated stromal fibroblasts",
+    "spatial": 1.8,
+    "bulk": 2.65,
+    "bulk_sig": true
+   },
+   {
+    "gene": "GREM1",
+    "cell": "stromal 3",
+    "cell_label": "stromal cells (group 3)",
+    "spatial": 3.47,
+    "bulk": -0.17,
+    "bulk_sig": false
+   }
+  ],
+  "src": "Results 4-5; Fig. 1d1-d4; DEV_DOCS/11_11_2026 fig1_d3_d4_values_v8.csv"
+ }
+}

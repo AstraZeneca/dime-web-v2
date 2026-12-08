@@ -1,0 +1,721 @@
+{
+ "src": "set1: /data/jinc/git_chen/GCCL/scripts/tutorial_dime_train.py (TASK_DEFINITIONS); set2: /data/jinc/share/data/ibd_nature_kexin_task/tutorial_train_v3/tutorial_training_tasks_v3.json; set1 publishers: /data/jinc/git_chen/GCCL/DEV_DOCS/Kexin_feedbacks/2026_07_02/DIME_TUTORIAL_TRAINING_TASKS_FOR_EXPERT_REVIEW.md",
+ "set1": [
+  {
+   "id": "A1",
+   "title": "Basic QC and Filtering",
+   "source": "Seurat v5 vignette; Broad Institute course",
+   "modality": "scRNA-seq",
+   "brief": "Compute QC metrics for 3k PBMCs and filter low-quality cells by gene count and mitochondrial fraction."
+  },
+  {
+   "id": "A2",
+   "title": "Normalization and Feature Selection",
+   "source": "Seurat v5 vignette; Broad Institute course",
+   "modality": "scRNA-seq",
+   "brief": "Normalise PBMC data with LogNormalize and SCTransform and compare the highly variable genes each finds."
+  },
+  {
+   "id": "A3",
+   "title": "Dimensionality Reduction and Clustering",
+   "source": "Seurat v5 vignette; Broad Institute course",
+   "modality": "scRNA-seq",
+   "brief": "Run PCA and UMAP on PBMCs, cluster at three resolutions and pick an interpretable one."
+  },
+  {
+   "id": "A4",
+   "title": "Marker Gene Identification and Cell Type Annotation",
+   "source": "Seurat v5 vignette; Broad Institute course; 10x Genomics",
+   "modality": "scRNA-seq",
+   "brief": "Find marker genes for each PBMC cluster and label cell types from known markers."
+  },
+  {
+   "id": "A5",
+   "title": "Multi-Sample Integration with Batch Correction",
+   "source": "Seurat v5 vignette; Broad Institute course; 10x Genomics",
+   "modality": "scRNA-seq",
+   "brief": "Integrate the PBMC 3k and 10k datasets with Harmony and check that the batches mix."
+  },
+  {
+   "id": "A6",
+   "title": "Pseudobulk Differential Expression",
+   "source": "Seurat v5 vignette; 10x Genomics",
+   "modality": "scRNA-seq",
+   "brief": "Run pseudobulk DESeq2 on interferon-stimulated versus control monocytes and plot the top genes."
+  },
+  {
+   "id": "A7",
+   "title": "Pathway Enrichment Analysis",
+   "source": "10x Genomics; clusterProfiler",
+   "modality": "scRNA-seq",
+   "brief": "Test up- and down-regulated monocyte genes for Gene Ontology enrichment with clusterProfiler."
+  },
+  {
+   "id": "A8",
+   "title": "Label Transfer / Reference Mapping",
+   "source": "Seurat v5 vignette; 10x Genomics",
+   "modality": "scRNA-seq",
+   "brief": "Transfer cell type labels from annotated PBMC 3k to unlabelled PBMC 10k and filter low-confidence calls."
+  },
+  {
+   "id": "B1",
+   "title": "Loading and QC of Visium Data",
+   "source": "Seurat v5 vignette; 10x Genomics",
+   "modality": "spatial",
+   "brief": "Load a mouse brain Visium slide, map QC metrics on the tissue and filter poor spots."
+  },
+  {
+   "id": "B2",
+   "title": "Normalization and Spatially Variable Features",
+   "source": "Seurat v5 vignette; 10x Genomics",
+   "modality": "spatial",
+   "brief": "Normalise Visium mouse brain data and find spatially variable genes with Moran's I."
+  },
+  {
+   "id": "B3",
+   "title": "Spatial Clustering and Domain Labelling",
+   "source": "Seurat v5 vignette; 10x Genomics",
+   "modality": "spatial",
+   "brief": "Cluster Visium mouse brain spots at several resolutions and label brain regions from marker genes."
+  },
+  {
+   "id": "B4a",
+   "title": "Multi-Sample Integration (Easy — Same Prep)",
+   "source": "Seurat v5 vignette; 10x Genomics",
+   "modality": "spatial",
+   "brief": "Integrate anterior and posterior mouse brain Visium slides and check that matching regions cluster together."
+  },
+  {
+   "id": "B4b",
+   "title": "Multi-Sample Integration (Hard — FFPE vs Fresh Frozen)",
+   "source": "10x Genomics; Harmony; scVI",
+   "modality": "spatial",
+   "brief": "Integrate fresh-frozen and FFPE breast cancer Visium slides, comparing Harmony, CCA and RPCA."
+  },
+  {
+   "id": "B4c",
+   "title": "Multi-Sample Integration (Hard — Human Colon Replicates)",
+   "source": "10x Genomics",
+   "modality": "spatial",
+   "brief": "Integrate two human colon Visium replicates with Harmony, tuning its strength and checking tissue layers."
+  },
+  {
+   "id": "B5",
+   "title": "Spot Deconvolution — Reference-Based",
+   "source": "Seurat v5 vignette; 10x Genomics",
+   "modality": "spatial",
+   "brief": "Estimate cell type proportions in Visium spots with RCTD and CARD and compare the two methods."
+  },
+  {
+   "id": "B6",
+   "title": "Spot Deconvolution — Reference-Free",
+   "source": "10x Genomics; STdeconvolve",
+   "modality": "spatial",
+   "brief": "Find cell type programmes in Visium spots without a reference, using STdeconvolve and NMF."
+  },
+  {
+   "id": "B7",
+   "title": "Spatial-Aware Clustering with BANKSY",
+   "source": "BANKSY; 10x Genomics",
+   "modality": "spatial",
+   "brief": "Cluster Visium mouse brain spots with BANKSY and compare spatially aware and standard clusters with anatomy."
+  },
+  {
+   "id": "B8",
+   "title": "Pseudobulk PCA",
+   "source": "Seurat v5 vignette; 10x Genomics",
+   "modality": "spatial",
+   "brief": "Aggregate Visium spots by region and slide and run pseudobulk PCA to find the main variation."
+  },
+  {
+   "id": "B9",
+   "title": "Differential Cell Type Composition",
+   "source": "10x Genomics; sccomp; miloR",
+   "modality": "spatial",
+   "brief": "Test which cell types differ in proportion between two Visium brain sections, including with sccomp."
+  },
+  {
+   "id": "B10",
+   "title": "Differential Abundance Analysis (miloR)",
+   "source": "miloR; sccomp; 10x Genomics",
+   "modality": "spatial",
+   "brief": "Find neighbourhoods enriched in one Visium brain section with miloR and compare with sccomp."
+  },
+  {
+   "id": "B11",
+   "title": "Cell Type Co-Localisation and Receptor-Ligand",
+   "source": "10x Genomics; CellChat/LIANA; Squidpy",
+   "modality": "spatial",
+   "brief": "Score cell type co-localisation in Visium data and infer ligand-receptor signalling between nearby types."
+  },
+  {
+   "id": "C1",
+   "title": "Xenium QC",
+   "source": "Seurat v5 vignette; 10x Genomics",
+   "modality": "spatial",
+   "brief": "Load a Xenium breast cancer dataset, map QC metrics in space and filter poor cells."
+  },
+  {
+   "id": "C2",
+   "title": "Xenium Cell Segmentation",
+   "source": "10x Genomics; Baysor/Cellpose/segger",
+   "modality": "spatial",
+   "brief": "Compare the default 10x cell segmentation of Xenium breast tissue with Cellpose nuclear segmentation."
+  },
+  {
+   "id": "C3",
+   "title": "Xenium Cell Type Annotation",
+   "source": "10x Genomics; Seurat v5 vignette",
+   "modality": "spatial",
+   "brief": "Cluster Xenium breast cancer cells, label cell types from markers and map them on the tissue."
+  },
+  {
+   "id": "C4",
+   "title": "Xenium Spatial Neighbourhood Analysis",
+   "source": "Seurat v5 vignette; 10x Genomics",
+   "modality": "spatial",
+   "brief": "Build spatial niches from neighbouring cell types in Xenium data and find the tumour-immune interface."
+  },
+  {
+   "id": "C5",
+   "title": "Xenium Adjacency-Dependent Gene Expression",
+   "source": "10x Genomics",
+   "modality": "spatial",
+   "brief": "Test whether tumour cell gene expression changes when the cells sit next to immune cells."
+  },
+  {
+   "id": "C6",
+   "title": "Xenium Downsampling (LeverageScore)",
+   "source": "Seurat (LeverageScore); 10x Genomics",
+   "modality": "spatial",
+   "brief": "Downsample a large Xenium dataset randomly, by leverage score and by sketching, and check rare cells survive."
+  },
+  {
+   "id": "C7",
+   "title": "Xenium Spatial Autocorrelation",
+   "source": "Squidpy; spdep; 10x Genomics",
+   "modality": "spatial",
+   "brief": "Rank Xenium genes by spatial autocorrelation with Moran's I and Geary's C and map hot spots."
+  },
+  {
+   "id": "C8",
+   "title": "Xenium Distance Gradient Analysis",
+   "source": "10x Genomics",
+   "modality": "spatial",
+   "brief": "Measure each cell's distance to the tumour boundary and find genes whose expression changes with distance."
+  },
+  {
+   "id": "C9",
+   "title": "Xenium Multi-Slide Integration",
+   "source": "Seurat v5 vignette; 10x Genomics",
+   "modality": "spatial",
+   "brief": "Integrate two Xenium breast cancer replicates, transfer labels between them and check niches reproduce."
+  },
+  {
+   "id": "D1",
+   "title": "Cell Cycle Scoring and Regression",
+   "source": "Seurat v5 vignette; Broad Institute course",
+   "modality": "scRNA-seq",
+   "brief": "Score cell cycle phase in PBMCs and decide whether to regress it out before PCA."
+  },
+  {
+   "id": "D2",
+   "title": "Clustree Resolution Selection",
+   "source": "clustree; 10x Genomics",
+   "modality": "scRNA-seq",
+   "brief": "Cluster PBMC 10k at eight resolutions and use clustree and silhouette scores to choose one."
+  },
+  {
+   "id": "D3",
+   "title": "End-to-End scRNA-seq Pipeline",
+   "source": "Seurat v5 vignette; Broad Institute course; 10x Genomics",
+   "modality": "scRNA-seq",
+   "brief": "Run a full two-batch PBMC pipeline from raw counts to integrated, annotated cell types."
+  },
+  {
+   "id": "D4",
+   "title": "End-to-End Visium Pipeline",
+   "source": "Seurat v5 vignette; 10x Genomics",
+   "modality": "spatial",
+   "brief": "Run a full two-slide Visium mouse brain pipeline from raw data to integrated spatial domains."
+  }
+ ],
+ "set2": [
+  {
+   "id": "A9",
+   "title": "Seurat V5 vs V4 Migration",
+   "source": "Seurat v5 vignette",
+   "modality": "scRNA-seq",
+   "brief": "Upgrade a Seurat v4 object to v5 and list the key changes in object structure and syntax."
+  },
+  {
+   "id": "A10",
+   "title": "R Environment and Seurat Version Discovery",
+   "source": "Domain-expert task (Seurat v5)",
+   "modality": "other",
+   "brief": "Check the R environment, Seurat version and key packages before any analysis begins."
+  },
+  {
+   "id": "A11",
+   "title": "Split and Join Layers in Seurat V5",
+   "source": "Seurat v5 vignette",
+   "modality": "scRNA-seq",
+   "brief": "Join and split the count layers of a Seurat v5 object while keeping barcodes and metadata intact."
+  },
+  {
+   "id": "A12",
+   "title": "Seurat Object Field Inspection",
+   "source": "Seurat v5 vignette",
+   "modality": "scRNA-seq",
+   "brief": "Inspect every field of a processed PBMC Seurat object to see which steps are already done."
+  },
+  {
+   "id": "A13",
+   "title": "Open Legacy Object and Re-analyse in V5",
+   "source": "Seurat v5 vignette",
+   "modality": "scRNA-seq",
+   "brief": "Upgrade a legacy Seurat object to v5 and finish only the analysis steps still missing."
+  },
+  {
+   "id": "A14",
+   "title": "BPCells On-Disk Analysis (1.3M Mouse Brain)",
+   "source": "Seurat v5 sketch vignette (BPCells)",
+   "modality": "scRNA-seq",
+   "brief": "Analyse 1.3 million mouse brain cells on disk with BPCells, clustering a sketch and projecting back."
+  },
+  {
+   "id": "A15",
+   "title": "BPCells + Sketch Integration (1M PBMC, Parse Biosciences, 24 Samples)",
+   "source": "Seurat v5 sketch integration vignette",
+   "modality": "scRNA-seq",
+   "brief": "Integrate 1 million PBMCs from 24 samples by sketching, then compare type 1 diabetes and healthy donors."
+  },
+  {
+   "id": "A16",
+   "title": "Sketch Analysis on Large Human Lung Xenium (>500k cells)",
+   "source": "Seurat v5 sketch vignette (BPCells)",
+   "modality": "spatial",
+   "brief": "Annotate a large multi-slide Xenium lung dataset by sketch analysis and project labels to all cells."
+  },
+  {
+   "id": "A17",
+   "title": "BPCells + Harmony on Human Lung Cell Atlas (2.4M cells)",
+   "source": "Seurat v5 sketch vignette (BPCells)",
+   "modality": "scRNA-seq",
+   "brief": "Load the 2.4-million-cell Human Lung Cell Atlas on disk, integrate a sketch with Harmony and project back."
+  },
+  {
+   "id": "A18",
+   "title": "Memory-Aware Xenium Analysis (5 Slides, Janesick et al. 2023)",
+   "source": "Seurat v5 sketch vignette (BPCells)",
+   "modality": "spatial",
+   "brief": "Integrate five Xenium breast cancer slides from different patients and annotate the main tumour cell types."
+  },
+  {
+   "id": "A19",
+   "title": "Compute-Aware Long-Running Pipeline",
+   "source": "Domain-expert task (Seurat v5)",
+   "modality": "scRNA-seq",
+   "brief": "Run a large integration pipeline that checks CPUs, memory and disk, and logs time per step."
+  },
+  {
+   "id": "A20",
+   "title": "Fine-Grained Xenium Annotation (60-100 Cell Types)",
+   "source": "Seurat v5 vignette (label transfer)",
+   "modality": "spatial",
+   "brief": "Annotate Xenium lung cells into 60 to 100 fine types by label transfer and subclustering."
+  },
+  {
+   "id": "A21",
+   "title": "Annotation When Cells Absent from Reference",
+   "source": "Seurat v5 vignette (label transfer)",
+   "modality": "spatial",
+   "brief": "Label Xenium lung clusters that the reference lacks, such as mast cells, using marker genes."
+  },
+  {
+   "id": "A22",
+   "title": "Multi-Granularity Annotation Human Heart (5 Levels)",
+   "source": "Seurat v5 vignette (label transfer)",
+   "modality": "spatial",
+   "brief": "Annotate human heart Visium spots at five levels of detail, from lineage down to cell state."
+  },
+  {
+   "id": "A23",
+   "title": "Multi-Granularity Annotation Human Lung (5 Levels)",
+   "source": "Seurat v5 vignette (label transfer)",
+   "modality": "spatial",
+   "brief": "Annotate Xenium lung cells at five levels of detail and compare each level with the lung atlas."
+  },
+  {
+   "id": "A24",
+   "title": "Iterative Annotation Refinement (Doublets and Contamination)",
+   "source": "Domain-expert task (Seurat v5)",
+   "modality": "spatial",
+   "brief": "Find Xenium lung clusters contaminated by doublets or ambient RNA, clean them and re-annotate."
+  },
+  {
+   "id": "A25",
+   "title": "Annotation Beyond One-to-One Reference Mapping",
+   "source": "Seurat v5 vignette (label transfer)",
+   "modality": "spatial",
+   "brief": "Split Xenium lung clusters that share one broad reference label into finer subtypes using markers."
+  },
+  {
+   "id": "A26",
+   "title": "SCTransform-Centric Pipeline (v2 vs v1 vs LogNormalize)",
+   "source": "Seurat v5 vignette (SCTransform)",
+   "modality": "scRNA-seq",
+   "brief": "Compare LogNormalize, SCTransform v1 and v2 on PBMC 3k, using silhouette scores for cluster separation."
+  },
+  {
+   "id": "A27",
+   "title": "Standardised Cell Type Naming",
+   "source": "Domain-expert task (Seurat v5)",
+   "modality": "scRNA-seq",
+   "brief": "Annotate PBMC 3k and apply one consistent naming standard to every cell type label."
+  },
+  {
+   "id": "A28",
+   "title": "Normalization Method Comparison",
+   "source": "Seurat v5 vignette (SCTransform)",
+   "modality": "scRNA-seq",
+   "brief": "Compare three normalisation methods on PBMC 3k and recommend when to use each."
+  },
+  {
+   "id": "A29",
+   "title": "Integration Method Comparison (5 Methods)",
+   "source": "Seurat v5 vignette (integration)",
+   "modality": "scRNA-seq",
+   "brief": "Benchmark five batch integration methods on PBMCs from seven technologies for mixing and preserved biology."
+  },
+  {
+   "id": "A30",
+   "title": "Deciding Which Metadata Variables to Batch Correct",
+   "source": "Domain-expert task (Seurat v5)",
+   "modality": "scRNA-seq",
+   "brief": "Decide which metadata variables in the Human Lung Cell Atlas are technical batches worth correcting."
+  },
+  {
+   "id": "A31",
+   "title": "Severe Batch Effect Integration (HLCA, Multi-Patient Multi-Centre)",
+   "source": "Seurat v5 sketch vignette (BPCells)",
+   "modality": "scRNA-seq",
+   "brief": "Compare Harmony and RPCA batch correction strategies on the multi-study Human Lung Cell Atlas."
+  },
+  {
+   "id": "A32",
+   "title": "Pseudobulk DE with Blocking for Batch Metadata",
+   "source": "Seurat v5 vignette; DESeq2",
+   "modality": "scRNA-seq",
+   "brief": "Run pseudobulk DESeq2 on lung AT2 cells, IPF versus healthy, with and without blocking on study."
+  },
+  {
+   "id": "B12",
+   "title": "Visium Clustering with Clustree + Biological Labelling",
+   "source": "Seurat v5 vignette; clustree",
+   "modality": "spatial",
+   "brief": "Cluster human heart Visium spots across resolutions, choose one with clustree and label tissue domains."
+  },
+  {
+   "id": "B13",
+   "title": "Visium Deconvolution Methods (CARD Emphasis)",
+   "source": "CARD; RCTD; STdeconvolve",
+   "modality": "spatial",
+   "brief": "Deconvolve human heart Visium spots with a reference-based and a reference-free method and compare them."
+  },
+  {
+   "id": "B14",
+   "title": "Internet Search for scRNA Reference Atlas (Visium Kidney Annotation)",
+   "source": "Domain-expert task (Seurat v5)",
+   "modality": "spatial",
+   "brief": "Find a published human kidney single-cell atlas online and use it to annotate Visium spots."
+  },
+  {
+   "id": "B15",
+   "title": "Distance-Based Analysis (Visium Tumour Border Gradient)",
+   "source": "Domain-expert task (Seurat v5)",
+   "modality": "spatial",
+   "brief": "Measure spot distances to the tumour border in breast cancer Visium and find distance-dependent genes."
+  },
+  {
+   "id": "B16",
+   "title": "Correct Spatial Coordinate Handling",
+   "source": "Seurat v5 vignette",
+   "modality": "spatial",
+   "brief": "Check that Visium spot x and y coordinates are oriented correctly by replotting them by hand."
+  },
+  {
+   "id": "B17",
+   "title": "Visium HD Multi-Resolution Analysis (8µm vs 16µm)",
+   "source": "Seurat v5 vignette (Visium HD); BANKSY",
+   "modality": "spatial",
+   "brief": "Cluster Visium HD mouse brain at 8 and 16 µm bins, comparing BANKSY with standard clustering."
+  },
+  {
+   "id": "B18",
+   "title": "Visium QC and Filtering — Right Level",
+   "source": "Domain-expert task (Seurat v5)",
+   "modality": "spatial",
+   "brief": "Set adaptive QC thresholds for kidney Visium spots and compare them with fixed cutoffs."
+  },
+  {
+   "id": "B19",
+   "title": "Subset Seurat with Full Metadata and Cell ID Preservation",
+   "source": "Seurat v5 vignette",
+   "modality": "spatial",
+   "brief": "Subset a multi-slide heart Visium object and check that barcodes, metadata and coordinates survive."
+  },
+  {
+   "id": "C10",
+   "title": "Multi-Slide Xenium Breast Cancer Integration (Janesick et al. 2023)",
+   "source": "Seurat v5 sketch vignette (BPCells)",
+   "modality": "spatial",
+   "brief": "Integrate five Xenium breast cancer slides across patients and compare cell type make-up between patients."
+  },
+  {
+   "id": "D5",
+   "title": "Large UMAP with ggrepel (30+ labels)",
+   "source": "ggrepel; Seurat v5",
+   "modality": "scRNA-seq",
+   "brief": "Draw a UMAP with 30 or more cell types so that every label stays readable."
+  },
+  {
+   "id": "D6",
+   "title": "ImageDimPlot / SpatialDimPlot (30+ cell types)",
+   "source": "Seurat v5 vignette",
+   "modality": "spatial",
+   "brief": "Make spatial plots with 30 or more cell types, distinct colours and per-type highlight panels."
+  },
+  {
+   "id": "D7",
+   "title": "Publication-Ready Nature Plots",
+   "source": "patchwork; ggplot2",
+   "modality": "scRNA-seq",
+   "brief": "Build a multi-panel, Nature-style PBMC figure with UMAP, dot plot, violins and proportion bars."
+  },
+  {
+   "id": "D8",
+   "title": "Heatmap and Confusion Matrix with Hierarchical Clustering",
+   "source": "ComplexHeatmap; pheatmap",
+   "modality": "scRNA-seq",
+   "brief": "Draw a marker heatmap and a label-transfer confusion matrix with hierarchical clustering and dendrograms."
+  },
+  {
+   "id": "D9",
+   "title": "Full Diagnostic Plot Suite",
+   "source": "Seurat v5 vignette",
+   "modality": "spatial",
+   "brief": "Produce a full suite of diagnostic plots, from QC violins and dot plots to volcano plots and heatmaps."
+  },
+  {
+   "id": "D10",
+   "title": "Per-Sample UMAP PDF (Multi-Page)",
+   "source": "Seurat v5 vignette",
+   "modality": "spatial",
+   "brief": "Make a multi-page UMAP PDF with one page per sample, plus a faceted view of all samples."
+  },
+  {
+   "id": "D11",
+   "title": "Correct Output Fields (RDS + PDF + CSV)",
+   "source": "Domain-expert task (Seurat v5)",
+   "modality": "spatial",
+   "brief": "Run a full pipeline and save RDS, PDF and CSV outputs with every required field present."
+  },
+  {
+   "id": "D12",
+   "title": "Pseudobulk DE with Blocking",
+   "source": "DESeq2",
+   "modality": "scRNA-seq",
+   "brief": "Run pseudobulk DESeq2 per lung cell type, IPF versus healthy, blocking for study or donor."
+  },
+  {
+   "id": "D13",
+   "title": "clusterProfileR with Correct Gene Background",
+   "source": "clusterProfiler",
+   "modality": "scRNA-seq",
+   "brief": "Run GO enrichment on cluster markers using genes expressed in that cluster as the background."
+  },
+  {
+   "id": "D14",
+   "title": "Cell-Type Stratified GSEA",
+   "source": "fgsea; MSigDB",
+   "modality": "scRNA-seq",
+   "brief": "Run GSEA with Hallmark gene sets within each lung cell type, IPF versus healthy, using fgsea."
+  },
+  {
+   "id": "D15",
+   "title": "Cell-Type Stratified DE (Disease vs Control)",
+   "source": "Domain-expert task (Seurat v5)",
+   "modality": "scRNA-seq",
+   "brief": "Find IPF versus healthy genes within each lung cell type and separate type-specific from shared changes."
+  },
+  {
+   "id": "D16",
+   "title": "CellChat + SingleCellSignalR Combined",
+   "source": "CellChat; SingleCellSignalR",
+   "modality": "scRNA-seq",
+   "brief": "Infer ligand-receptor interactions with both CellChat and SingleCellSignalR and keep pairs both tools support."
+  },
+  {
+   "id": "D17",
+   "title": "Transcription Factor Analysis (DoRothEA / decoupleR)",
+   "source": "DoRothEA; decoupleR",
+   "modality": "scRNA-seq",
+   "brief": "Infer transcription factor activity from DoRothEA regulons and find cell-type-specific factors."
+  },
+  {
+   "id": "D18",
+   "title": "Multiple Testing Correction Comparison",
+   "source": "Domain-expert task (Seurat v5)",
+   "modality": "scRNA-seq",
+   "brief": "Apply four multiple testing corrections to PBMC marker p-values and compare how many genes pass."
+  },
+  {
+   "id": "D19",
+   "title": "Propose Biological Conclusions and Follow-Up",
+   "source": "Domain-expert task (Seurat v5)",
+   "modality": "scRNA-seq",
+   "brief": "Pick the most changed cell type and pathway, propose a hypothesis and run a follow-up test."
+  },
+  {
+   "id": "D20",
+   "title": "FindTransferAnchors Advanced Multi-Reference",
+   "source": "Seurat v5 vignette (FindTransferAnchors)",
+   "modality": "scRNA-seq",
+   "brief": "Transfer labels from two references, keep consensus labels and flag cells where they disagree."
+  },
+  {
+   "id": "D21",
+   "title": "Receptor-Ligand with Spatial Filtering (CellChat on Xenium)",
+   "source": "CellChat",
+   "modality": "spatial",
+   "brief": "Run CellChat with and without a 50 µm proximity filter to separate short- and long-range signalling."
+  },
+  {
+   "id": "D22",
+   "title": "Doublet Detection (DoubletFinder + Scrublet)",
+   "source": "DoubletFinder; Scrublet",
+   "modality": "scRNA-seq",
+   "brief": "Detect and remove doublets in PBMC 3k with DoubletFinder and compare with Scrublet."
+  },
+  {
+   "id": "D23",
+   "title": "Ambient RNA Removal (SoupX)",
+   "source": "SoupX",
+   "modality": "scRNA-seq",
+   "brief": "Estimate and remove ambient RNA contamination from PBMC 3k with SoupX."
+  },
+  {
+   "id": "D24",
+   "title": "Automated Annotation (SingleR + CellTypist)",
+   "source": "SingleR; Azimuth",
+   "modality": "scRNA-seq",
+   "brief": "Annotate PBMCs by markers, SingleR and Azimuth, then build consensus labels and flag weak calls."
+  },
+  {
+   "id": "D25",
+   "title": "Trajectory and Pseudotime (Monocle 3)",
+   "source": "Monocle 3",
+   "modality": "scRNA-seq",
+   "brief": "Order PBMCs along a pseudotime trajectory with Monocle 3 from a chosen root cell type."
+  },
+  {
+   "id": "D26",
+   "title": "Trajectory with Slingshot + PAGA",
+   "source": "Slingshot; PAGA (Scanpy)",
+   "modality": "scRNA-seq",
+   "brief": "Infer PBMC trajectories with Slingshot and PAGA and test how the root choice changes them."
+  },
+  {
+   "id": "D27",
+   "title": "LIANA Consensus Ligand-Receptor",
+   "source": "LIANA",
+   "modality": "scRNA-seq",
+   "brief": "Score ligand-receptor interactions by consensus across LIANA's methods and compare with CellChat."
+  },
+  {
+   "id": "D28",
+   "title": "Spatial Domain Detection (BANKSY vs GraphST)",
+   "source": "BANKSY; GraphST",
+   "modality": "spatial",
+   "brief": "Detect kidney Visium spatial domains with BANKSY, GraphST and Louvain and compare with anatomy."
+  },
+  {
+   "id": "D29",
+   "title": "Neighbourhood Enrichment and Ripley's Statistics",
+   "source": "spatstat; spdep",
+   "modality": "spatial",
+   "brief": "Test Xenium cell type co-localisation with Ripley's L, Moran's I and neighbourhood enrichment."
+  },
+  {
+   "id": "D30",
+   "title": "Gene Imputation with Tangram (reticulate)",
+   "source": "Tangram",
+   "modality": "spatial",
+   "brief": "Map lung atlas cells onto Xenium coordinates with Tangram to impute genes missing from the panel."
+  },
+  {
+   "id": "D31",
+   "title": "MISTy Microenvironment Modelling",
+   "source": "MISTy",
+   "modality": "spatial",
+   "brief": "Model how much spatial context explains gene expression in heart Visium spots with MISTy."
+  },
+  {
+   "id": "D32",
+   "title": "Hierarchical Annotation Workflow",
+   "source": "Biomni annotation know-how",
+   "modality": "scRNA-seq",
+   "brief": "Annotate cells at three levels of detail and record confidence and markers for each label."
+  },
+  {
+   "id": "D33",
+   "title": "Cell State vs Cell Type Discrimination",
+   "source": "Biomni annotation know-how",
+   "modality": "scRNA-seq",
+   "brief": "Separate stable cell types from cell states such as activation, stress and proliferation."
+  },
+  {
+   "id": "D34",
+   "title": "Cluster Purity Assessment",
+   "source": "Biomni annotation know-how",
+   "modality": "scRNA-seq",
+   "brief": "Score PBMC cluster purity against SingleR labels across resolutions and check impure clusters for doublets."
+  },
+  {
+   "id": "D35",
+   "title": "Multi-Tool Annotation Consensus",
+   "source": "Biomni annotation know-how",
+   "modality": "scRNA-seq",
+   "brief": "Annotate PBMCs with markers, SingleR and Azimuth and keep labels that at least two methods share."
+  },
+  {
+   "id": "D36",
+   "title": "scArches / scANVI Reference Transfer",
+   "source": "Biomni annotation know-how; scANVI",
+   "modality": "scRNA-seq",
+   "brief": "Train scANVI on the lung atlas, transfer its labels to query cells and flag low-confidence calls."
+  },
+  {
+   "id": "D37",
+   "title": "Reference Mismatch Detection",
+   "source": "Biomni annotation know-how",
+   "modality": "scRNA-seq",
+   "brief": "Apply a deliberately mismatched reference, record the warning signs, then switch to the right one."
+  },
+  {
+   "id": "D38",
+   "title": "Annotation Quality Checklist Pipeline",
+   "source": "Biomni annotation know-how",
+   "modality": "scRNA-seq",
+   "brief": "Check PBMC annotations against a seven-point quality checklist, from cluster purity to doublet rate."
+  },
+  {
+   "id": "D39",
+   "title": "UTAG Spatial Niche Clustering (reticulate)",
+   "source": "Biomni annotation know-how; UTAG",
+   "modality": "spatial",
+   "brief": "Find spatial niches in Xenium data with UTAG and compare them with Seurat niche clustering."
+  }
+ ]
+}

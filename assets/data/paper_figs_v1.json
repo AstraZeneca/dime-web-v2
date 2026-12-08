@@ -1,0 +1,1210 @@
+{
+ "fig1c": {
+  "src": "plotting script /data/jinc/git_chen/GCCL/plots/plot_35_bmb_v11_full90_labelfree_adoption_v11.py (output plot_35_fig_bmb_v11_full90_curve_dime_accuracy_labelfree_adoption_live_r24_v11_noheader); baselines parsed from it; Opus = /data/jinc/git_chen/GCCL/scripts/cc55v11/lf_gate.py adopt_series(0.8, 0.5) over /data/jinc/git_chen/GCCL/data/dime_cc55_v11/runs (question ids /tmp/cc55v11/questions_v11.json), cross-checked with /data/jinc/git_chen/GCCL/data/viz/knowledge_graph_bmb_full90/bmb_iterations.csv; DeepSeek = /data/jinc/git_chen/GCCL/scripts/mh_v11/full90/stepb_eval.py load_ext + step1_adopt.gate_live with self-review favourites from /data/jinc/git_chen/GCCL/data/bmb_v11_multi/terminus_dsv41flash_full90_step1/score.json, /data/jinc/git_chen/GCCL/data/bmb_v11_multi/terminus_dsv41flash_full90_step1_r4.._r7/score.json, /data/jinc/git_chen/GCCL/data/bmb_v11_multi/terminus_dsv41flash_full90_stepB/score_r9..r24.json, and count/fresh_gate from the plotting script",
+  "title": "Empirical self-improvement on challenging scientific tasks",
+  "benchmark": "BioMysteryBench v11, all 90 questions",
+  "x_label": "Improvement rounds",
+  "y_label": "Accuracy (90 questions)",
+  "n_questions": 90,
+  "rounds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "series": [
+   {
+    "name": "DiME + Claude Opus 5.5",
+    "model": "Claude Opus 5.5",
+    "harness": "Claude Code",
+    "pct": [
+     79.26,
+     82.22222222222221,
+     82.22222222222221,
+     83.33333333333334,
+     84.44444444444444,
+     84.44444444444444,
+     85.55555555555556,
+     84.44444444444444,
+     84.44444444444444,
+     84.44444444444444,
+     84.44444444444444,
+     84.44444444444444,
+     84.44444444444444,
+     84.44444444444444,
+     84.44444444444444,
+     84.44444444444444,
+     84.44444444444444,
+     84.44444444444444,
+     84.44444444444444,
+     84.44444444444444,
+     85.55555555555556,
+     85.55555555555556,
+     85.55555555555556,
+     85.55555555555556,
+     85.55555555555556
+    ],
+    "correct_of_90": [
+     null,
+     74,
+     74,
+     75,
+     76,
+     76,
+     77,
+     76,
+     76,
+     76,
+     76,
+     76,
+     76,
+     76,
+     76,
+     76,
+     76,
+     76,
+     76,
+     76,
+     77,
+     77,
+     77,
+     77,
+     77
+    ]
+   },
+   {
+    "name": "DiME + DeepSeek V4.1 Flash",
+    "model": "DeepSeek V4.1 Flash",
+    "harness": "Terminus 2",
+    "pct": [
+     67.78,
+     71.11111111111111,
+     70.0,
+     73.33333333333333,
+     76.66666666666667,
+     78.88888888888889,
+     76.66666666666667,
+     76.66666666666667,
+     76.66666666666667,
+     75.55555555555556,
+     77.77777777777779,
+     76.66666666666667,
+     76.66666666666667,
+     78.88888888888889,
+     77.77777777777779,
+     76.66666666666667,
+     76.66666666666667,
+     76.66666666666667,
+     76.66666666666667,
+     76.66666666666667,
+     75.55555555555556,
+     76.66666666666667,
+     76.66666666666667,
+     76.66666666666667,
+     76.66666666666667
+    ],
+    "correct_of_90": [
+     null,
+     64,
+     63,
+     66,
+     69,
+     71,
+     69,
+     69,
+     69,
+     68,
+     70,
+     69,
+     69,
+     71,
+     70,
+     69,
+     69,
+     69,
+     69,
+     69,
+     68,
+     69,
+     69,
+     69,
+     69
+    ]
+   }
+  ],
+  "baselines": [
+   {
+    "name": "Claude Opus 5.5",
+    "pct": 79.26,
+    "pm": 0.98,
+    "source": "Vals.ai",
+    "label": "Claude Opus 5.5 (79.26% ± 0.98)"
+   },
+   {
+    "name": "DeepSeek V4.1 Flash",
+    "pct": 67.78,
+    "pm": 1.11,
+    "source": "Vals.ai",
+    "label": "DeepSeek V4.1 Flash (67.78% ± 1.11)"
+   }
+  ],
+  "notes": "Round 0 = the Vals.ai baseline (dashed line), drawn as the first point of each step curve. Rounds 1-24 = label-free adopted accuracy: per question every counting run votes for its answer with weight 0.8^age, the stored answer is replaced only when another leads by >= 0.5 votes; grades only score the adopted answers. DeepSeek: same gate, plus one self-review vote (bonus 1.0) for questions drawn in that round. Drawn as a step plot (where=post) with a marker per round; end labels are the final pct to one decimal."
+ },
+ "fig2a": {
+  "src": "plotting script /data/jinc/git_chen/GCCL/plots/plot_36_final_combined_v15.py (output plot_36_fig_final_combined_v15), helpers /data/jinc/git_chen/GCCL/plots/plot_36_final_combined_v3.py (TITLES, ARMS) and plot_36_final_combined_v5/v6; data /data/jinc/git_chen/GCCL/plots/plot36_data/final_stats_v3.csv (accuracy), /data/jinc/git_chen/GCCL/plots/plot36_data/final_cost_per_correct_v4.csv (cost per correct answer), /data/jinc/git_chen/GCCL/plots/plot36_data/azbiobench_rounds.csv (BixBench-50 minutes-to-tokens rate), /data/jinc/git_chen/GCCL/plots/plot36_data/lb2_it6_v1.csv (LAB-Bench 2 SeqQA2)",
+  "title": "Performance and cost of DiME across benchmarks",
+  "top_row": "accuracy (score for LAB-Bench 2), mean and 95% bootstrap CI over questions",
+  "bottom_row": "cost per correct answer (manuscript caption: \"cost per correct answer\"), mean and 95% bootstrap CI",
+  "protocols": {
+   "P1": "labels reveal online",
+   "P3": "no labels"
+  },
+  "bix50_tokens_per_s": 553.553008920285,
+  "display": "bar labels: accuracy f'{v:.1f}'; cost 3 decimals if < 0.1, 2 if < 10, 1 if < 100 (plot_36_final_combined_v5.fmt)",
+  "notes": "Accuracy y axes are truncated (axis-break mark); cost axes start at 0. No context = one pass: the lowest of 7 (Bix50) or 30 (S2D, USPTO-50k, HLE) single passes, the lower of two for LAB-Bench 2. LAB-Bench 2 DiME = the dime13w variant.",
+  "benchmarks": [
+   {
+    "name": "AzBioBench",
+    "protocol": "P3",
+    "group": "Agentic biology (multi-turn, tool use)",
+    "y_label_acc": "Accuracy (%)",
+    "y_label_cost": "Cost (M tokens)",
+    "cost_unit": "M tokens",
+    "cost_definition": "M tokens per full-score problem",
+    "arms": [
+     {
+      "arm": "baseline",
+      "label": "No context",
+      "acc": 49.537333333333336,
+      "acc_lo": 35.055325,
+      "acc_hi": 63.945,
+      "cost": 4.026717357952252,
+      "cost_lo": 1.8488002320454244,
+      "cost_hi": 7.856293764747133,
+      "n_acc": 30,
+      "n_cost": 30,
+      "run": "nc"
+     },
+     {
+      "arm": "ace",
+      "label": "ACE",
+      "acc": 43.98166666666667,
+      "acc_lo": 28.704316666666667,
+      "acc_hi": 59.70445833333333,
+      "cost": 5.60409814695517,
+      "cost_lo": 2.493972059063462,
+      "cost_hi": 11.763430387067883,
+      "n_acc": 30,
+      "n_cost": 30,
+      "run": "aceA"
+     },
+     {
+      "arm": "rb",
+      "label": "ReasoningBank",
+      "acc": 48.704,
+      "acc_lo": 34.11041666666666,
+      "acc_hi": 63.740675,
+      "cost": 4.84929506132282,
+      "cost_lo": 2.523624512379923,
+      "cost_hi": 8.997664471514668,
+      "n_acc": 30,
+      "n_cost": 30,
+      "run": "rbA"
+     },
+     {
+      "arm": "dime",
+      "label": "DiME",
+      "acc": 61.55566666666666,
+      "acc_lo": 46.55566666666666,
+      "acc_hi": 75.889,
+      "cost": 3.7441804437176094,
+      "cost_lo": 1.8610550995550468,
+      "cost_hi": 6.679902593620032,
+      "n_acc": 30,
+      "n_cost": 30,
+      "run": "dimeA2"
+     }
+    ]
+   },
+   {
+    "name": "LAB-Bench 2 SeqQA2",
+    "protocol": "P3",
+    "group": "Agentic biology (multi-turn, tool use)",
+    "y_label_acc": "Score (%)",
+    "y_label_cost": "Cost (M tokens)",
+    "cost_unit": "M tokens",
+    "cost_definition": "M tokens per full-score answer (iteration 6, 3,600 s limit)",
+    "arms": [
+     {
+      "arm": "baseline",
+      "label": "No context",
+      "acc": 59.25,
+      "acc_lo": 54.50000000000001,
+      "acc_hi": 64.0,
+      "cost": 0.955052713990292,
+      "cost_lo": 0.8186961410953908,
+      "cost_hi": 1.1148990988578813,
+      "n_finished": 363,
+      "stream": "No context (lower pass, 3,600 s)"
+     },
+     {
+      "arm": "ace",
+      "label": "ACE",
+      "acc": 62.25000000000001,
+      "acc_lo": 57.49999999999999,
+      "acc_hi": 67.0,
+      "cost": 0.8749072038819117,
+      "cost_lo": 0.752777903766221,
+      "cost_hi": 1.0129255525919636,
+      "n_finished": 378,
+      "stream": "ACE iteration 6"
+     },
+     {
+      "arm": "rb",
+      "label": "ReasoningBank",
+      "acc": 64.0,
+      "acc_lo": 59.25,
+      "acc_hi": 68.5,
+      "cost": 0.7150789119966477,
+      "cost_lo": 0.6093138677550685,
+      "cost_hi": 0.8355235760134747,
+      "n_finished": 380,
+      "stream": "RB iteration 6"
+     },
+     {
+      "arm": "dime",
+      "label": "DiME",
+      "acc": 65.75,
+      "acc_lo": 61.0,
+      "acc_hi": 70.25,
+      "cost": 0.4582760122636415,
+      "cost_lo": 0.4004280961690526,
+      "cost_hi": 0.5237114523648182,
+      "n_finished": 398,
+      "stream": "DiME (dime13w) iteration 6"
+     }
+    ]
+   },
+   {
+    "name": "BixBench-50",
+    "protocol": "P3",
+    "group": "Agentic biology (multi-turn, tool use)",
+    "y_label_acc": "Accuracy (%)",
+    "y_label_cost": "Cost (M tokens)",
+    "cost_unit": "M tokens",
+    "cost_definition": "M tokens per correct answer (timeouts excluded) = solver minutes x 60 x 553.553008920285 tokens/s / 1e6",
+    "arms": [
+     {
+      "arm": "baseline",
+      "label": "No context",
+      "acc": 75.0,
+      "acc_lo": 61.36363636363637,
+      "acc_hi": 87.17948717948718,
+      "cost": 0.38875929893858024,
+      "cost_lo": 0.28212567608608874,
+      "cost_hi": 0.5229395694875157,
+      "n_acc": 50,
+      "n_cost": 44,
+      "run": "nc:eweiilp4"
+     },
+     {
+      "arm": "ace",
+      "label": "ACE",
+      "acc": 60.0,
+      "acc_lo": 44.67494089834516,
+      "acc_hi": 75.0,
+      "cost": 0.4809585128160168,
+      "cost_lo": 0.3639332098555333,
+      "cost_hi": 0.6229506464791073,
+      "n_acc": 50,
+      "n_cost": 40,
+      "run": "proxy_s3"
+     },
+     {
+      "arm": "rb",
+      "label": "ReasoningBank",
+      "acc": 88.0952380952381,
+      "acc_lo": 77.5,
+      "acc_hi": 97.5609756097561,
+      "cost": 0.34413492911046145,
+      "cost_lo": 0.26158396535382084,
+      "cost_hi": 0.4443507606655261,
+      "n_acc": 50,
+      "n_cost": 42,
+      "run": "rb1"
+     },
+     {
+      "arm": "dime",
+      "label": "DiME",
+      "acc": 89.58333333333333,
+      "acc_lo": 80.0,
+      "acc_hi": 97.91666666666669,
+      "cost": 0.245704792748011,
+      "cost_lo": 0.17532102106915315,
+      "cost_hi": 0.3328113129712654,
+      "n_acc": 50,
+      "n_cost": 41,
+      "run": "REP2"
+     }
+    ]
+   },
+   {
+    "name": "S2D",
+    "protocol": "P1",
+    "group": "Reasoning and knowledge (single LLM call)",
+    "y_label_acc": "Accuracy (%)",
+    "y_label_cost": "Cost (K tokens)",
+    "cost_unit": "K tokens",
+    "cost_definition": "thousand tokens per correct answer",
+    "arms": [
+     {
+      "arm": "baseline",
+      "label": "No context",
+      "acc": 57.16666666666666,
+      "acc_lo": 54.333333333333336,
+      "acc_hi": 59.91666666666666,
+      "cost": 0.3056093294460641,
+      "cost_lo": 0.2915060156603139,
+      "cost_hi": 0.3213192101226994,
+      "n_acc": 1200,
+      "n_cost": 1200,
+      "run": "nc:s2i5"
+     },
+     {
+      "arm": "ace",
+      "label": "ACE",
+      "acc": 70.25,
+      "acc_lo": 67.66666666666667,
+      "acc_hi": 72.83333333333333,
+      "cost": 5.367928825622776,
+      "cost_lo": 5.178122168192219,
+      "cost_hi": 5.572826600985222,
+      "n_acc": 1200,
+      "n_cost": 1200,
+      "run": "seed1"
+     },
+     {
+      "arm": "rb",
+      "label": "ReasoningBank",
+      "acc": 61.583333333333336,
+      "acc_lo": 58.833333333333336,
+      "acc_hi": 64.25,
+      "cost": 1.0622232746955345,
+      "cost_lo": 1.0156038872859774,
+      "cost_hi": 1.1141681262657517,
+      "n_acc": 1200,
+      "n_cost": 1200,
+      "run": "rb1"
+     },
+     {
+      "arm": "dime",
+      "label": "DiME",
+      "acc": 98.66666666666669,
+      "acc_lo": 98.0,
+      "acc_hi": 99.25,
+      "cost": 1.0047787162162165,
+      "cost_lo": 0.9980200366484616,
+      "cost_hi": 1.0122307075279005,
+      "n_acc": 1200,
+      "n_cost": 1200,
+      "run": "seed3"
+     }
+    ]
+   },
+   {
+    "name": "USPTO-50k",
+    "protocol": "P1",
+    "group": "Reasoning and knowledge (single LLM call)",
+    "y_label_acc": "Accuracy (%)",
+    "y_label_cost": "Cost (K tokens)",
+    "cost_unit": "K tokens",
+    "cost_definition": "thousand tokens per correct answer",
+    "arms": [
+     {
+      "arm": "baseline",
+      "label": "No context",
+      "acc": 44.1,
+      "acc_lo": 41.1,
+      "acc_hi": 47.2,
+      "cost": 0.8667460317460317,
+      "cost_lo": 0.8093170021186441,
+      "cost_hi": 0.929612003490185,
+      "n_acc": 1000,
+      "n_cost": 1000,
+      "run": "nc:s2i4"
+     },
+     {
+      "arm": "ace",
+      "label": "ACE",
+      "acc": 50.4,
+      "acc_lo": 47.3,
+      "acc_hi": 53.5,
+      "cost": 7.686892857142856,
+      "cost_lo": 7.242047102803738,
+      "cost_hi": 8.190356501057083,
+      "n_acc": 1000,
+      "n_cost": 1000,
+      "run": "seed1"
+     },
+     {
+      "arm": "rb",
+      "label": "ReasoningBank",
+      "acc": 40.7,
+      "acc_lo": 37.7,
+      "acc_hi": 43.8,
+      "cost": 2.2887764127764125,
+      "cost_lo": 2.1263671764957888,
+      "cost_hi": 2.472548603723404,
+      "n_acc": 1000,
+      "n_cost": 1000,
+      "run": "rb1"
+     },
+     {
+      "arm": "dime",
+      "label": "DiME",
+      "acc": 69.4,
+      "acc_lo": 66.5,
+      "acc_hi": 72.3,
+      "cost": 1.5935821325648414,
+      "cost_lo": 1.5297429701957448,
+      "cost_hi": 1.66228868065967,
+      "n_acc": 1000,
+      "n_cost": 1000,
+      "run": "seed3"
+     }
+    ]
+   },
+   {
+    "name": "HLE",
+    "protocol": "P1",
+    "group": "Reasoning and knowledge (single LLM call)",
+    "y_label_acc": "Accuracy (%)",
+    "y_label_cost": "Cost (K tokens)",
+    "cost_unit": "K tokens",
+    "cost_definition": "thousand tokens per correct answer",
+    "arms": [
+     {
+      "arm": "baseline",
+      "label": "No context",
+      "acc": 9.35672514619883,
+      "acc_lo": 7.017543859649122,
+      "acc_hi": 12.085769980506823,
+      "cost": 4.052895833333333,
+      "cost_lo": 3.0909983870967745,
+      "cost_hi": 5.552534027777777,
+      "n_acc": 513,
+      "n_cost": 513,
+      "run": "nc:s2i8"
+     },
+     {
+      "arm": "ace",
+      "label": "ACE",
+      "acc": 10.526315789473683,
+      "acc_lo": 7.992202729044834,
+      "acc_hi": 13.255360623781677,
+      "cost": 39.962629629629625,
+      "cost_lo": 31.605595588235293,
+      "cost_hi": 52.774895121951225,
+      "n_acc": 513,
+      "n_cost": 513,
+      "run": "seed2"
+     },
+     {
+      "arm": "rb",
+      "label": "ReasoningBank",
+      "acc": 12.280701754385966,
+      "acc_lo": 9.551656920077972,
+      "acc_hi": 15.2046783625731,
+      "cost": 8.095190476190476,
+      "cost_lo": 6.495425,
+      "cost_hi": 10.54880714285714,
+      "n_acc": 513,
+      "n_cost": 513,
+      "run": "rb1"
+     },
+     {
+      "arm": "dime",
+      "label": "DiME",
+      "acc": 13.255360623781677,
+      "acc_lo": 10.331384015594542,
+      "acc_hi": 16.179337231968812,
+      "cost": 9.908573529411765,
+      "cost_lo": 8.035475892857143,
+      "cost_hi": 12.648243518518516,
+      "n_acc": 513,
+      "n_cost": 513,
+      "run": "seed2"
+     }
+    ]
+   }
+  ]
+ },
+ "fig2b": {
+  "src": "plotting script /data/jinc/git_chen/GCCL/plots/plot_15_bmb_hd_v11_multi_harness_grid_v12.py (output plot_15_fig_bmb_hd_v11_multi_harness_combined_v10, accuracy and cost groups); data functions executed from it with /data/jinc/git_chen/GCCL/scripts/mh_v11/table.py and /data/jinc/git_chen/GCCL/scripts/cc55v11/{consolidate,lf_gate,family_audit,table}.py over /data/jinc/git_chen/GCCL/data/bmb_v11_multi/<arm_dir>/runs and /data/jinc/git_chen/GCCL/data/dime_cc55_v11/runs; Claude Code + Opus 5.5 cost = ARM_A_COST in the script (from /data/jinc/git_chen/GCCL/DEV_DOCS/BMB_HD_V11_OPUS55_PLAN.md, \"Per iteration.\" table)",
+  "title": "Performance improvement and cost reduction over rounds with DiME across harness-models",
+  "benchmark": "BioMysteryBench v11, 17 human-difficult questions",
+  "n_questions": 17,
+  "x_label": "Improvement rounds",
+  "group_titles": {
+   "accuracy": "Accuracy",
+   "cost": "Cost (per question)"
+  },
+  "order": "row-major 3 x 2 grid, final accuracy low to high (ties: lower round-1 accuracy first, then title)",
+  "display": "end labels: accuracy f'{v:.1%}', cost f'${v:.1f}'; each subplot has its own y range (0.9 x min to 1.1 x max)",
+  "notes": "acc_pct = label-free adopted accuracy (decay 0.8, margin 0.5) of 17, drawn as a step plot. raw_correct_of_17 is not plotted; its round-1 value is the no-memory base of Fig. 2c. cost_usd is exactly what the panel plots: solver USD per round SUMMED over the round's runs (cost_runs_per_round; 17 for the five non-Opus settings), not divided by questions, although the group title says \"Cost (per question)\" and the caption says \"solver cost per question per round\". Claude Code + Opus 5.5: accuracy from the full-90 study restricted to the 17 HD questions, cost from the HD loop iterations (15-19 runs each, CLI-reported); its round-1 cost is a lower bound (3 runs without a $ figure; hollow marker); its arm_dir is null. Solver only: DiME learner/selector/judge calls excluded.",
+  "series": [
+   {
+    "title": "K-Dense + DeepSeek V4 Flash",
+    "abbr": "K+D",
+    "harness": "kdense",
+    "arm_dir": "kdense_deepseekv4",
+    "rounds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "acc_pct": [
+     11.76470588235294,
+     11.76470588235294,
+     23.52941176470588,
+     23.52941176470588,
+     29.411764705882355,
+     35.294117647058826,
+     29.411764705882355,
+     29.411764705882355,
+     29.411764705882355
+    ],
+    "adopted_correct_of_17": [
+     2,
+     2,
+     4,
+     4,
+     5,
+     6,
+     5,
+     5,
+     5
+    ],
+    "raw_correct_of_17": [
+     2,
+     4,
+     4,
+     5,
+     5,
+     6,
+     4,
+     5,
+     5
+    ],
+    "cost_usd": [
+     3.5057957899999996,
+     3.2760620599999997,
+     2.7643517400000004,
+     3.2033871900000004,
+     3.5353073999999998,
+     2.90490342,
+     2.25975432,
+     1.87277553,
+     2.33727552
+    ],
+    "cost_runs_per_round": [
+     17,
+     17,
+     17,
+     17,
+     17,
+     17,
+     17,
+     17,
+     17
+    ],
+    "cost_round1_lower_bound": false
+   },
+   {
+    "title": "Terminus 2 + DeepSeek V4 Flash",
+    "abbr": "T+D",
+    "harness": "terminus",
+    "arm_dir": "terminus_deepseekv4",
+    "rounds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "acc_pct": [
+     17.647058823529413,
+     17.647058823529413,
+     23.52941176470588,
+     29.411764705882355,
+     29.411764705882355,
+     29.411764705882355,
+     29.411764705882355,
+     29.411764705882355,
+     29.411764705882355
+    ],
+    "adopted_correct_of_17": [
+     3,
+     3,
+     4,
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "raw_correct_of_17": [
+     3,
+     4,
+     5,
+     5,
+     4,
+     5,
+     5,
+     5,
+     4
+    ],
+    "cost_usd": [
+     2.08396611,
+     1.5985837400000003,
+     1.78064146,
+     1.5393941199999999,
+     1.7274108799999996,
+     1.8174099699999997,
+     1.4981412600000001,
+     1.42188664,
+     1.52791119
+    ],
+    "cost_runs_per_round": [
+     17,
+     17,
+     17,
+     17,
+     17,
+     17,
+     17,
+     17,
+     17
+    ],
+    "cost_round1_lower_bound": false
+   },
+   {
+    "title": "Claude Code + Sonnet 5.5",
+    "abbr": "C+S",
+    "harness": "cc",
+    "arm_dir": "cc_sonnet55",
+    "rounds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "acc_pct": [
+     29.411764705882355,
+     29.411764705882355,
+     35.294117647058826,
+     35.294117647058826,
+     35.294117647058826,
+     35.294117647058826,
+     35.294117647058826,
+     35.294117647058826,
+     35.294117647058826
+    ],
+    "adopted_correct_of_17": [
+     5,
+     5,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6,
+     6
+    ],
+    "raw_correct_of_17": [
+     5,
+     6,
+     7,
+     6,
+     6,
+     5,
+     6,
+     6,
+     5
+    ],
+    "cost_usd": [
+     7.1342577,
+     4.217903199999999,
+     6.145910700000001,
+     4.6660578,
+     3.6683416999999996,
+     6.1512514,
+     4.2979501,
+     5.0668181,
+     4.857627
+    ],
+    "cost_runs_per_round": [
+     17,
+     17,
+     17,
+     17,
+     17,
+     17,
+     17,
+     17,
+     17
+    ],
+    "cost_round1_lower_bound": false
+   },
+   {
+    "title": "Terminus 2 + GPT-6 Sol",
+    "abbr": "T+G",
+    "harness": "terminus",
+    "arm_dir": "terminus_gpt6sol",
+    "rounds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "acc_pct": [
+     23.52941176470588,
+     23.52941176470588,
+     35.294117647058826,
+     35.294117647058826,
+     35.294117647058826,
+     41.17647058823529,
+     41.17647058823529,
+     41.17647058823529,
+     41.17647058823529
+    ],
+    "adopted_correct_of_17": [
+     4,
+     4,
+     6,
+     6,
+     6,
+     7,
+     7,
+     7,
+     7
+    ],
+    "raw_correct_of_17": [
+     4,
+     6,
+     6,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7
+    ],
+    "cost_usd": [
+     7.1964500000000005,
+     3.8178951999999997,
+     3.421482800000001,
+     3.5236748,
+     3.6524440000000005,
+     3.5284504,
+     2.9015282,
+     3.3145754000000003,
+     3.2731470000000007
+    ],
+    "cost_runs_per_round": [
+     17,
+     17,
+     17,
+     17,
+     17,
+     17,
+     17,
+     17,
+     17
+    ],
+    "cost_round1_lower_bound": false
+   },
+   {
+    "title": "Terminus 2 + Sonnet 5.5",
+    "abbr": "T+S",
+    "harness": "terminus",
+    "arm_dir": "terminus_sonnet55",
+    "rounds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "acc_pct": [
+     29.411764705882355,
+     35.294117647058826,
+     35.294117647058826,
+     41.17647058823529,
+     41.17647058823529,
+     41.17647058823529,
+     41.17647058823529,
+     35.294117647058826,
+     41.17647058823529
+    ],
+    "adopted_correct_of_17": [
+     5,
+     6,
+     6,
+     7,
+     7,
+     7,
+     7,
+     6,
+     7
+    ],
+    "raw_correct_of_17": [
+     5,
+     7,
+     7,
+     6,
+     5,
+     7,
+     6,
+     6,
+     7
+    ],
+    "cost_usd": [
+     10.8826197,
+     6.2624634,
+     6.2067403,
+     5.055770399999999,
+     5.6701422,
+     6.150209400000001,
+     6.675136299999999,
+     5.6889801,
+     4.9993344
+    ],
+    "cost_runs_per_round": [
+     17,
+     17,
+     17,
+     17,
+     17,
+     17,
+     17,
+     17,
+     17
+    ],
+    "cost_round1_lower_bound": false
+   },
+   {
+    "title": "Claude Code + Opus 5.5",
+    "abbr": "C+O",
+    "harness": "cc",
+    "arm_dir": null,
+    "rounds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "acc_pct": [
+     52.94117647058824,
+     52.94117647058824,
+     58.82352941176471,
+     58.82352941176471,
+     58.82352941176471,
+     58.82352941176471,
+     58.82352941176471,
+     58.82352941176471,
+     58.82352941176471
+    ],
+    "adopted_correct_of_17": [
+     9,
+     9,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10,
+     10
+    ],
+    "raw_correct_of_17": [
+     9,
+     10,
+     9,
+     10,
+     9,
+     10,
+     10,
+     5,
+     2
+    ],
+    "cost_usd": [
+     11.83,
+     14.49,
+     16.82,
+     14.42,
+     12.18,
+     10.62,
+     13.64,
+     12.74,
+     13.58
+    ],
+    "cost_runs_per_round": null,
+    "cost_round1_lower_bound": true
+   }
+  ]
+ },
+ "fig2c": {
+  "src": "plotting script /data/jinc/git_chen/GCCL/plots/plot_15_bmb_hd_v11_tier3_confusion_v8.py with PLOT_MODE=delta PLOT_ROWS=6 PLOT_V=11 (output plot_15_fig_bmb_hd_v11_tier3_confusion_delta_6x6_v11); off-diagonal /data/jinc/git_chen/GCCL/data/bmb_v11_multi/tier3_matrix.csv; diagonal and no-memory base /data/jinc/git_chen/GCCL/plots/output/plot_15_fig_bmb_hd_v11_accuracy/plot_15_fig_bmb_hd_v11_multi_harness_curve_v9_values.csv; ORDER and ABBR parsed from the script. /data/jinc/git_chen/GCCL/data/bmb_v11_multi/tier3ext_matrix.csv is not read by the script (it has a header and no rows)",
+  "title": "Transferability of DiME memory across harness + models",
+  "row_axis": "Memory source (DiME principles)",
+  "col_axis": "Target harness-models",
+  "colorbar": "Change vs. no memory (pp)",
+  "colorbar_range": [
+   -30,
+   30
+  ],
+  "order": [
+   "K-Dense + DeepSeek V4 Flash",
+   "Terminus 2 + DeepSeek V4 Flash",
+   "Claude Code + Sonnet 5.5",
+   "Terminus 2 + Sonnet 5.5",
+   "Terminus 2 + GPT-6 Sol",
+   "Claude Code + Opus 5.5"
+  ],
+  "labels": [
+   "K+D",
+   "T+D",
+   "C+S",
+   "T+S",
+   "T+G",
+   "C+O"
+  ],
+  "key": {
+   "K+D": "K-Dense + DeepSeek V4 Flash",
+   "T+D": "Terminus 2 + DeepSeek V4 Flash",
+   "C+S": "Claude Code + Sonnet 5.5",
+   "T+S": "Terminus 2 + Sonnet 5.5",
+   "T+G": "Terminus 2 + GPT-6 Sol",
+   "C+O": "Claude Code + Opus 5.5"
+  },
+  "n_questions": 17,
+  "delta_pp": [
+   [
+    17.647058823529413,
+    17.647058823529413,
+    11.764705882352935,
+    0.0,
+    5.882352941176475,
+    -5.882352941176478
+   ],
+   [
+    17.647058823529413,
+    11.764705882352942,
+    17.647058823529406,
+    0.0,
+    5.882352941176475,
+    0.0
+   ],
+   [
+    11.76470588235294,
+    17.647058823529413,
+    5.882352941176471,
+    0.0,
+    11.764705882352946,
+    -5.882352941176478
+   ],
+   [
+    17.647058823529413,
+    17.647058823529413,
+    17.647058823529406,
+    11.764705882352935,
+    17.64705882352941,
+    0.0
+   ],
+   [
+    29.411764705882348,
+    23.529411764705877,
+    11.764705882352935,
+    11.764705882352935,
+    17.64705882352941,
+    0.0
+   ],
+   [
+    29.411764705882348,
+    29.411764705882348,
+    17.647058823529406,
+    17.647058823529406,
+    29.41176470588236,
+    5.882352941176471
+   ]
+  ],
+  "correct_of_17": [
+   [
+    5,
+    6,
+    7,
+    5,
+    5,
+    8
+   ],
+   [
+    5,
+    5,
+    8,
+    5,
+    5,
+    9
+   ],
+   [
+    4,
+    6,
+    6,
+    5,
+    6,
+    8
+   ],
+   [
+    5,
+    6,
+    8,
+    7,
+    7,
+    9
+   ],
+   [
+    7,
+    7,
+    7,
+    7,
+    7,
+    9
+   ],
+   [
+    7,
+    8,
+    8,
+    8,
+    9,
+    10
+   ]
+  ],
+  "base_correct_of_17": [
+   2,
+   3,
+   5,
+   5,
+   4,
+   9
+  ],
+  "display": "cell label '0' if round(v) == 0 else f'{v:+.0f}'; diagonal outlined",
+  "notes": "Cell = accuracy of the target with the source memory minus the target's own no-memory run (round-1 raw score, base_correct_of_17), in points over 17 questions. Off-diagonal: one zero-shot run of 17 questions (about +-2 questions = +-12 points binomial noise; void runs count as wrong). Diagonal: own memory = the setting's own label-free adopted accuracy at round 9 (not a new run). The order differs from Fig. 2b in positions 4-5 (here T+S before T+G; Fig. 2b has T+G before T+S), as in the manuscript."
+ },
+ "fig2d": {
+  "src": "plotting script /data/jinc/git_chen/GCCL/plots/plot_37_mixed_split_matrix_v3.py (output plot_37_fig_mixed_split_matrix_unweighted_mean_v3); data /data/jinc/git_chen/GCCL/plots/plot36_data/mixed_split_matrix_part_MACRO_with_azb.csv",
+  "title": "Transferability of DiME memory across five random splits",
+  "row_axis": "Memory split",
+  "col_axis": "Target split",
+  "colorbar": "Change vs. no memory (pp)",
+  "colorbar_range": [
+   -30,
+   30
+  ],
+  "labels": [
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5"
+  ],
+  "delta_pp": [
+   [
+    13.12,
+    13.01,
+    9.94,
+    9.28,
+    7.83
+   ],
+   [
+    11.58,
+    15.81,
+    13.83,
+    9.76,
+    10.29
+   ],
+   [
+    9.45,
+    14.07,
+    11.45,
+    10.25,
+    8.46
+   ],
+   [
+    11.73,
+    11.85,
+    9.56,
+    15.47,
+    11.48
+   ],
+   [
+    12.05,
+    13.16,
+    8.75,
+    9.8,
+    11.64
+   ]
+  ],
+  "display": "cell label f'{v:+.1f}' if |v| < 10 else f'{v:+.0f}'; diagonal outlined",
+  "notes": "Rows = split the memory was learned from, columns = split evaluated; diagonal = the learning run on its own split. Cell = change in points vs no memory, protocol 'part', unweighted mean over the benchmarks S2D, USPTO-50k, HLE, BixBench-50 and AzBioBench (the diagonal has no AzBioBench value)."
+ }
+}

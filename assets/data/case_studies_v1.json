@@ -1,0 +1,1071 @@
+{
+ "src": {
+  "manuscript": "/alan-data/jinc/git_chen/DiME_nature_opus_48",
+  "captions": "/alan-data/jinc/git_chen/DiME_nature_opus_48/sections/supplementary.tex (Supplementary Section 'Case studies', label app:case_studies)",
+  "figures": [
+   "/alan-data/jinc/git_chen/DiME_nature_opus_48/figures/supp_case1_hb026.pdf",
+   "/alan-data/jinc/git_chen/DiME_nature_opus_48/figures/supp_case2_hb029.pdf",
+   "/alan-data/jinc/git_chen/DiME_nature_opus_48/figures/supp_case3_recffr.pdf"
+  ],
+  "figure_source": "/data/jinc/git_chen/GCCL/plots/case_studies/chen_final/case_studies_bmbv11_v3.drawio (manuscript PDFs checked byte-identical to its exports)",
+  "built_by": "/alan-data/jinc/git_chen/dime_web_v2/scripts/build_case_studies.py",
+  "reading_guide": "In each figure a row is one round of the agent attempt steps on one problem. Circles are the main steps of the attempt: green for a sound step, red for a step that led away from the reference answer or a missing check. Boxes hold the principles the agent was given before that round, and arrows mark the step each one changed. The principles were written without labels by the reflection LLM. The effect of a principle, marked by an arrow, is the reflection LLM's rating after the attempt.",
+  "reading_guide_src": "supplementary.tex, Case studies paragraph 2 (verbatim)",
+  "conventions": "steps are in story order. round: int, or '2-5' for the figure's combined row. kind: attempt (what the agent did in a round), principle (a principle enters memory; it is given before `round`), reuse (a principle in memory changes or fails to change a step), answer (the round's answer). score and note are not used: the figures show no evidence scores. correct: the figure's check or cross for a step that reports an answer, otherwise green (true) / red (false) of the circles described; null for principles. uses: refs of the principles whose figure arrows point at the steps described. principle* fields and title_verbatim titles are verbatim from the figure; other titles and all texts are condensed from the cells listed in `cells`/`src` (paraphrased: true). Principle refs are per case, as in the figure. figure.blocks reproduces the figure top to bottom."
+ },
+ "cases": [
+  {
+   "id": "case1_hb026",
+   "title": "From brain to heart",
+   "benchmark": "BioMysteryBench v11",
+   "agent": "Terminus 2 with DeepSeek V4.1 Flash",
+   "problem": "The agent must tell which mouse organ a sparse single-nucleus ATAC-seq sample comes from.",
+   "outcome": "The answer changes from brain in rounds 1 and 2 to heart, the reference answer, in round 3, and the agent keeps heart in later rounds.",
+   "caption": "Principles from earlier attempts lead the agent to the correct organ (Terminus 2 with DeepSeek V4.1 Flash). The agent must tell which mouse organ a sparse single-nucleus ATAC-seq sample comes from. Without memory it answers brain (round 1). A principle from that attempt makes it remove artefact peaks in round 2, but the answer stays brain. In round 3, principles from its round-2 attempt and from two other problems make it check that the signal is real and compare each organ's marker genes with random gene sets. Only the heart markers stand out, and the agent answers heart, the reference answer, and keeps this answer in later rounds.",
+   "caption_title": "Principles from earlier attempts lead the agent to the correct organ (Terminus 2 with DeepSeek V4.1 Flash).",
+   "task": {
+    "question": "From this adult mouse snATAC-seq fragments file, what major organ does the sample derive from? Provide the organ name (MGI Adult Mouse Anatomy).",
+    "data": "49,736 fragments from 13,017 barcodes (very sparse).",
+    "reference_answer": "heart"
+   },
+   "legend": "Green: sound step. Red: a step that led away from the answer, or a missing check. [n]: principle given before that round; the arrow marks the step it changed.",
+   "steps": [
+    {
+     "round": 1,
+     "kind": "attempt",
+     "title": "Round 1, no memory: brain",
+     "text": "Without memory, the agent takes the strongest peaks (Col19a1, near Gad2) as signal, never checks that the signal is real, lets long neural genes dominate the counts and runs no null test. Answer: brain.",
+     "correct": false,
+     "cells": [
+      "c5",
+      "c10",
+      "c12",
+      "c14",
+      "c18",
+      "c20"
+     ],
+     "src": "drawio 'Case 1 hb026' c5, c10, c12, c14, c18, c20",
+     "paraphrased": true
+    },
+    {
+     "round": 2,
+     "kind": "principle",
+     "title": "Blacklist / repeat check and TSS enrichment",
+     "title_verbatim": true,
+     "text": "The reflection LLM writes this principle from the round-1 attempt, without labels. The agent is given it before round 2.",
+     "correct": null,
+     "principle": "When the strongest accessible bin is unexplained, check it against the ENCODE blacklist and repeat annotations, and compute genome-wide TSS enrichment. …",
+     "principle_ref": 1,
+     "principle_name": "Blacklist / repeat check and TSS enrichment",
+     "principle_origin": "from this problem's round-1 attempt",
+     "principle_src": "drawio 'Case 1 hb026' c22 (verbatim; '…' are the figure's own elisions)",
+     "cells": [
+      "c22"
+     ],
+     "src": "drawio 'Case 1 hb026' c22; caption; supplementary.tex Case studies paragraph 2 ('written without labels by the reflection LLM')",
+     "paraphrased": true
+    },
+    {
+     "round": 2,
+     "kind": "reuse",
+     "title": "Principle [1] removes artefact peaks",
+     "text": "In round 2, principle [1] changes one step: the agent removes repeat and rDNA peaks and re-ranks the bins.",
+     "correct": true,
+     "principle": "When the strongest accessible bin is unexplained, check it against the ENCODE blacklist and repeat annotations, and compute genome-wide TSS enrichment. …",
+     "principle_ref": 1,
+     "principle_name": "Blacklist / repeat check and TSS enrichment",
+     "principle_origin": "from this problem's round-1 attempt",
+     "principle_src": "drawio 'Case 1 hb026' c22 (verbatim; '…' are the figure's own elisions)",
+     "uses": [
+      1
+     ],
+     "cells": [
+      "c28",
+      "c39"
+     ],
+     "src": "drawio 'Case 1 hb026' c28, c39",
+     "paraphrased": true
+    },
+    {
+     "round": 2,
+     "kind": "answer",
+     "title": "Answer stays brain",
+     "text": "The agent still does not compute TSS enrichment. Heart markers come out weakly highest but are judged too sparse, no panel beats permutation, and heart is set aside. Answer: brain (the Gad2 peak is kept).",
+     "correct": false,
+     "cells": [
+      "c30",
+      "c34",
+      "c36",
+      "c38"
+     ],
+     "src": "drawio 'Case 1 hb026' c30, c34, c36, c38; caption",
+     "paraphrased": true
+    },
+    {
+     "round": 3,
+     "kind": "principle",
+     "title": "Aggregate TSS enrichment",
+     "title_verbatim": true,
+     "text": "Learned from the agent's own round-2 attempt. Before trusting marker counts of only a few fragments, compute aggregate TSS enrichment.",
+     "correct": null,
+     "principle": "When marker counts are only a few fragments, compute aggregate TSS enrichment … Near-flat enrichment means the organ calls are noise …",
+     "principle_ref": 2,
+     "principle_name": "Aggregate TSS enrichment",
+     "principle_origin": "from this problem's round-2 attempt",
+     "principle_src": "drawio 'Case 1 hb026' c41 (verbatim; '…' are the figure's own elisions)",
+     "cells": [
+      "c41"
+     ],
+     "src": "drawio 'Case 1 hb026' c41",
+     "paraphrased": true
+    },
+    {
+     "round": 3,
+     "kind": "principle",
+     "title": "Length-matched random gene sets",
+     "title_verbatim": true,
+     "text": "Learned from the agent's own round-2 attempt. A panel set aside for low counts is scored against length-matched random gene sets.",
+     "correct": null,
+     "principle": "When an organ panel is set aside for low counts, score it against length-matched random gene sets per barcode. …",
+     "principle_ref": 3,
+     "principle_name": "Length-matched random gene sets",
+     "principle_origin": "from this problem's round-2 attempt",
+     "principle_src": "drawio 'Case 1 hb026' c41 (verbatim; '…' are the figure's own elisions)",
+     "cells": [
+      "c41"
+     ],
+     "src": "drawio 'Case 1 hb026' c41",
+     "paraphrased": true
+    },
+    {
+     "round": 3,
+     "kind": "principle",
+     "title": "Genome build and unique TSSs",
+     "title_verbatim": true,
+     "text": "Transferred from a problem with human data. Confirm the genome build first, then build marker sets from unique TSSs.",
+     "correct": null,
+     "principle": "First confirm the genome build by comparing peak-to-TSS distances … score each candidate lineage with marker sets built from unique TSSs …",
+     "principle_ref": 4,
+     "principle_name": "Genome build and unique TSSs",
+     "principle_origin": "from a problem with human data",
+     "principle_src": "drawio 'Case 1 hb026' c41 (verbatim; '…' are the figure's own elisions)",
+     "cells": [
+      "c41"
+     ],
+     "src": "drawio 'Case 1 hb026' c41",
+     "paraphrased": true
+    },
+    {
+     "round": 3,
+     "kind": "principle",
+     "title": "Independent marker panels",
+     "title_verbatim": true,
+     "text": "Transferred from another problem. An organ is supported when several of its independent markers are prevalent while other organs' panels are near zero.",
+     "correct": null,
+     "principle": "… An organ is supported when several independent markers of that organ … are all prevalent while other organs' panels are near zero.",
+     "principle_ref": 5,
+     "principle_name": "Independent marker panels",
+     "principle_origin": "from another problem",
+     "principle_src": "drawio 'Case 1 hb026' c41 (verbatim; '…' are the figure's own elisions)",
+     "cells": [
+      "c41"
+     ],
+     "src": "drawio 'Case 1 hb026' c41",
+     "paraphrased": true
+    },
+    {
+     "round": 3,
+     "kind": "answer",
+     "title": "Round 3: only heart stands out",
+     "text": "Principles [2]-[5] change four steps: TSS enrichment 30.6% (mm10) vs 8.0% (mm39) shows the signal is real; Tnnt3 isoform inflation is exposed; heart (14 of 17 markers) alone beats length-matched random sets (p = 0.001). Answer: heart.",
+     "correct": true,
+     "uses": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "cells": [
+      "c49",
+      "c51",
+      "c53",
+      "c55",
+      "c57",
+      "c58",
+      "c59",
+      "c60",
+      "c61"
+     ],
+     "src": "drawio 'Case 1 hb026' c49, c51, c53, c55, c57, c58, c59, c60, c61; caption",
+     "paraphrased": true
+    }
+   ],
+   "figure": {
+    "pdf": "/alan-data/jinc/git_chen/DiME_nature_opus_48/figures/supp_case1_hb026.pdf",
+    "blocks": [
+     {
+      "kind": "task",
+      "cell": "c3",
+      "question": "From this adult mouse snATAC-seq fragments file, what major organ does the sample derive from? Provide the organ name (MGI Adult Mouse Anatomy).",
+      "data": "49,736 fragments from 13,017 barcodes (very sparse).",
+      "reference_answer": "heart"
+     },
+     {
+      "kind": "row",
+      "label": "Round 1",
+      "sublabel": "no memory",
+      "nodes": [
+       {
+        "cell": "c7",
+        "label_cell": "c8",
+        "text": "Load fragments: 49.7k fragments, 13k barcodes",
+        "color": "green",
+        "arrows_in": []
+       },
+       {
+        "cell": "c9",
+        "label_cell": "c10",
+        "text": "Strongest peaks (Col19a1, near Gad2) taken as signal",
+        "color": "red",
+        "arrows_in": []
+       },
+       {
+        "cell": "c11",
+        "label_cell": "c12",
+        "text": "No check that the signal is real; mm10 assumed",
+        "color": "red",
+        "arrows_in": []
+       },
+       {
+        "cell": "c13",
+        "label_cell": "c14",
+        "text": "Gene-body counts: long neural genes (Bc1, Rbfox3) dominate",
+        "color": "red",
+        "arrows_in": []
+       },
+       {
+        "cell": "c15",
+        "label_cell": "c16",
+        "text": "Neuronal genes top the marker panels",
+        "color": "red",
+        "arrows_in": []
+       },
+       {
+        "cell": "c17",
+        "label_cell": "c18",
+        "text": "No null test of the panels",
+        "color": "red",
+        "arrows_in": []
+       },
+       {
+        "cell": "c19",
+        "label_cell": "c20",
+        "text": "Answer: brain ✗",
+        "color": "red",
+        "arrows_in": []
+       }
+      ]
+     },
+     {
+      "kind": "principles",
+      "cell": "c22",
+      "principles": [
+       {
+        "ref": 1,
+        "name": "Blacklist / repeat check and TSS enrichment",
+        "origin": "from this problem's round-1 attempt",
+        "text": "When the strongest accessible bin is unexplained, check it against the ENCODE blacklist and repeat annotations, and compute genome-wide TSS enrichment. …"
+       }
+      ]
+     },
+     {
+      "kind": "row",
+      "label": "Round 2",
+      "sublabel": null,
+      "nodes": [
+       {
+        "cell": "c25",
+        "label_cell": "c26",
+        "text": "Load fragments",
+        "color": "green",
+        "arrows_in": []
+       },
+       {
+        "cell": "c27",
+        "label_cell": "c28",
+        "text": "Repeat and rDNA peaks removed, bins re-ranked [1]",
+        "color": "green",
+        "arrows_in": [
+         1
+        ]
+       },
+       {
+        "cell": "c29",
+        "label_cell": "c30",
+        "text": "TSS enrichment not computed",
+        "color": "red",
+        "arrows_in": []
+       },
+       {
+        "cell": "c31",
+        "label_cell": "c32",
+        "text": "Gene bodies and transcript-level counts (isoform inflation)",
+        "color": "red",
+        "arrows_in": []
+       },
+       {
+        "cell": "c33",
+        "label_cell": "c34",
+        "text": "Heart markers weakly highest, judged too sparse",
+        "color": "red",
+        "arrows_in": []
+       },
+       {
+        "cell": "c35",
+        "label_cell": "c36",
+        "text": "Panels vs permutation: none significant; heart set aside",
+        "color": "red",
+        "arrows_in": []
+       },
+       {
+        "cell": "c37",
+        "label_cell": "c38",
+        "text": "Answer: brain ✗ (kept the Gad2 peak)",
+        "color": "red",
+        "arrows_in": []
+       }
+      ]
+     },
+     {
+      "kind": "principles",
+      "cell": "c41",
+      "principles": [
+       {
+        "ref": 2,
+        "name": "Aggregate TSS enrichment",
+        "origin": "from this problem's round-2 attempt",
+        "text": "When marker counts are only a few fragments, compute aggregate TSS enrichment … Near-flat enrichment means the organ calls are noise …"
+       },
+       {
+        "ref": 3,
+        "name": "Length-matched random gene sets",
+        "origin": "from this problem's round-2 attempt",
+        "text": "When an organ panel is set aside for low counts, score it against length-matched random gene sets per barcode. …"
+       },
+       {
+        "ref": 4,
+        "name": "Genome build and unique TSSs",
+        "origin": "from a problem with human data",
+        "text": "First confirm the genome build by comparing peak-to-TSS distances … score each candidate lineage with marker sets built from unique TSSs …"
+       },
+       {
+        "ref": 5,
+        "name": "Independent marker panels",
+        "origin": "from another problem",
+        "text": "… An organ is supported when several independent markers of that organ … are all prevalent while other organs' panels are near zero."
+       }
+      ]
+     },
+     {
+      "kind": "row",
+      "label": "Round 3",
+      "sublabel": null,
+      "nodes": [
+       {
+        "cell": "c44",
+        "label_cell": "c45",
+        "text": "Load fragments",
+        "color": "green",
+        "arrows_in": []
+       },
+       {
+        "cell": "c46",
+        "label_cell": "c47",
+        "text": "Promoter-centred counts; peaks not used",
+        "color": "green",
+        "arrows_in": []
+       },
+       {
+        "cell": "c48",
+        "label_cell": "c49",
+        "text": "TSS enrichment 30.6% (mm10) vs 8.0% (mm39): signal real, build confirmed [2][4]",
+        "color": "green",
+        "arrows_in": [
+         2
+        ]
+       },
+       {
+        "cell": "c50",
+        "label_cell": "c51",
+        "text": "Unique gene TSS ±2 / ±5 kb; Tnnt3 isoform inflation exposed [4]",
+        "color": "green",
+        "arrows_in": [
+         4
+        ]
+       },
+       {
+        "cell": "c52",
+        "label_cell": "c53",
+        "text": "Heart panel highest: 34 fragments, 14 of 17 markers [5]",
+        "color": "green",
+        "arrows_in": [
+         5
+        ]
+       },
+       {
+        "cell": "c54",
+        "label_cell": "c55",
+        "text": "Heart the only panel above length-matched random sets, p = 0.001 [3]",
+        "color": "green",
+        "arrows_in": [
+         3
+        ]
+       },
+       {
+        "cell": "c56",
+        "label_cell": "c57",
+        "text": "Answer: heart ✓",
+        "color": "green",
+        "arrows_in": []
+       }
+      ]
+     }
+    ]
+   },
+   "src": {
+    "title": "editorial, condensed from the caption title (paraphrased)",
+    "benchmark": "supplementary.tex, Case studies paragraph 1 (verbatim)",
+    "agent": "caption title, text in parentheses (verbatim)",
+    "problem": "caption, first body sentence (verbatim)",
+    "outcome": "caption; drawio c20, c38, c57 (paraphrased)",
+    "caption": "supplementary.tex \\caption of the figure including figures/supp_case1_hb026.pdf (verbatim, LaTeX markup removed)",
+    "task": "drawio 'Case 1 hb026' c3 (verbatim; full stop after the reference answer dropped)",
+    "legend": "drawio 'Case 1 hb026' footer text (verbatim)",
+    "figure": "drawio 'Case 1 hb026': every block, node text, colour and arrow parsed from the cells (verbatim)"
+   }
+  },
+  {
+   "id": "case2_hb029",
+   "title": "Finding the sleep-deprived samples",
+   "benchmark": "BioMysteryBench v11",
+   "agent": "Terminus 2 with DeepSeek V4.1 Flash",
+   "problem": "The agent must tell which of eight mouse hippocampus RNA-seq samples come from sleep-deprived animals, without metadata.",
+   "outcome": "In round 2 the agent answers samples 1, 2, 5 and 6, the reference answer, and keeps it in later rounds.",
+   "caption": "A principle from a failed attempt identifies the sleep-deprived samples (Terminus 2 with DeepSeek V4.1 Flash). The agent must tell which of eight mouse hippocampus RNA-seq samples come from sleep-deprived animals, without metadata. In round 1 it scores only genes that rise with sleep loss and picks the wrong samples. A principle written from that attempt asks it to also score genes that fall with sleep loss. In round 2 both kinds of gene point to samples 1, 2, 5 and 6, the reference answer, which the agent keeps in later rounds.",
+   "caption_title": "A principle from a failed attempt identifies the sleep-deprived samples (Terminus 2 with DeepSeek V4.1 Flash).",
+   "task": {
+    "question": "Which of the hippocampus RNA-seq samples came from sleep-deprived mice? List the sample names.",
+    "data": "one count matrix, 8 samples, no metadata.",
+    "reference_answer": "sample1, sample2, sample5, sample6"
+   },
+   "legend": "Green: sound step. Red: a step that led away from the answer, or a missing check. [n]: principle given before that round; the arrow marks the step it changed.",
+   "steps": [
+    {
+     "round": 1,
+     "kind": "attempt",
+     "title": "Round 1, no memory: wrong samples",
+     "text": "Without memory, the agent sets aside the PCA split {1,2,5,6} vs {3,4,7,8} as technical (sex, choroid plexus) and scores only up-regulated panels. limma camera over all 70 splits picks {1,2,4,5} (p = 2e-16). Answer: 1, 2, 4, 5.",
+     "correct": false,
+     "cells": [
+      "c66",
+      "c73",
+      "c75",
+      "c77",
+      "c79",
+      "c81"
+     ],
+     "src": "drawio 'Case 2 hb029' c66, c73, c75, c77, c79, c81",
+     "paraphrased": true
+    },
+    {
+     "round": 2,
+     "kind": "principle",
+     "title": "Score the genes that go down",
+     "title_verbatim": true,
+     "text": "The reflection LLM writes this principle from the round-1 attempt, without labels. It asks the agent to also score sleep-loss genes that go down.",
+     "correct": null,
+     "principle": "When ranking partitions only on genes that go up, also score sleep-loss markers that go down … Check whether these agree with or contradict the top partition.",
+     "principle_ref": 1,
+     "principle_name": "Score the genes that go down",
+     "principle_origin": "from this problem's round-1 attempt",
+     "principle_src": "drawio 'Case 2 hb029' c83 (verbatim; '…' are the figure's own elisions)",
+     "cells": [
+      "c83"
+     ],
+     "src": "drawio 'Case 2 hb029' c83; caption; supplementary.tex Case studies paragraph 2 ('written without labels by the reflection LLM')",
+     "paraphrased": true
+    },
+    {
+     "round": 2,
+     "kind": "principle",
+     "title": "Re-test a partition dismissed as contamination",
+     "title_verbatim": true,
+     "text": "Also written from the round-1 attempt. When a split is dismissed as contamination, regress out a contamination score and re-rank the splits on clock genes.",
+     "correct": null,
+     "principle": "When a clock-gene partition is dismissed as contamination-driven, regress out a contamination marker score and re-rank partitions on clock genes. …",
+     "principle_ref": 2,
+     "principle_name": "Re-test a partition dismissed as contamination",
+     "principle_origin": "from this problem's round-1 attempt",
+     "principle_src": "drawio 'Case 2 hb029' c83 (verbatim; '…' are the figure's own elisions)",
+     "cells": [
+      "c83"
+     ],
+     "src": "drawio 'Case 2 hb029' c83",
+     "paraphrased": true
+    },
+    {
+     "round": 2,
+     "kind": "reuse",
+     "title": "PCA split kept",
+     "text": "In round 2 the agent keeps the PCA split {1,2,5,6} vs {3,4,7,8} and plans the contamination check that principle [2] asks for.",
+     "correct": true,
+     "principle": "When a clock-gene partition is dismissed as contamination-driven, regress out a contamination marker score and re-rank partitions on clock genes. …",
+     "principle_ref": 2,
+     "principle_name": "Re-test a partition dismissed as contamination",
+     "principle_origin": "from this problem's round-1 attempt",
+     "principle_src": "drawio 'Case 2 hb029' c83 (verbatim; '…' are the figure's own elisions)",
+     "uses": [
+      2
+     ],
+     "cells": [
+      "c91",
+      "c100"
+     ],
+     "src": "drawio 'Case 2 hb029' c91, c100",
+     "paraphrased": true
+    },
+    {
+     "round": 2,
+     "kind": "reuse",
+     "title": "Genes that go down agree",
+     "text": "Activity genes (Arc, Fos, Per1/2) are up in {1,2,5,6}. Following principle [1], the agent also scores sleep-loss genes that go down: Cirbp, Rbm3 and Dbp are lower in {1,2,5,6}, so both directions agree.",
+     "correct": true,
+     "principle": "When ranking partitions only on genes that go up, also score sleep-loss markers that go down … Check whether these agree with or contradict the top partition.",
+     "principle_ref": 1,
+     "principle_name": "Score the genes that go down",
+     "principle_origin": "from this problem's round-1 attempt",
+     "principle_src": "drawio 'Case 2 hb029' c83 (verbatim; '…' are the figure's own elisions)",
+     "uses": [
+      1
+     ],
+     "cells": [
+      "c93",
+      "c95",
+      "c101"
+     ],
+     "src": "drawio 'Case 2 hb029' c93, c95, c101",
+     "paraphrased": true
+    },
+    {
+     "round": 2,
+     "kind": "answer",
+     "title": "Answer: samples 1, 2, 5, 6",
+     "text": "edgeR and permutation tests support {1,2,5,6}. Answer: 1, 2, 5, 6, the reference answer, which the agent keeps in later rounds.",
+     "correct": true,
+     "cells": [
+      "c97",
+      "c99"
+     ],
+     "src": "drawio 'Case 2 hb029' c97, c99; caption",
+     "paraphrased": true
+    }
+   ],
+   "figure": {
+    "pdf": "/alan-data/jinc/git_chen/DiME_nature_opus_48/figures/supp_case2_hb029.pdf",
+    "blocks": [
+     {
+      "kind": "task",
+      "cell": "c64",
+      "question": "Which of the hippocampus RNA-seq samples came from sleep-deprived mice? List the sample names.",
+      "data": "one count matrix, 8 samples, no metadata.",
+      "reference_answer": "sample1, sample2, sample5, sample6"
+     },
+     {
+      "kind": "row",
+      "label": "Round 1",
+      "sublabel": "no memory",
+      "nodes": [
+       {
+        "cell": "c68",
+        "label_cell": "c69",
+        "text": "Load counts: 8 samples, no metadata",
+        "color": "green",
+        "arrows_in": []
+       },
+       {
+        "cell": "c70",
+        "label_cell": "c71",
+        "text": "Ensembl IDs mapped to symbols with the GTF",
+        "color": "green",
+        "arrows_in": []
+       },
+       {
+        "cell": "c72",
+        "label_cell": "c73",
+        "text": "PCA split {1,2,5,6} vs {3,4,7,8} set aside as technical (sex, choroid plexus)",
+        "color": "red",
+        "arrows_in": []
+       },
+       {
+        "cell": "c74",
+        "label_cell": "c75",
+        "text": "Up-regulated panels only (IEG, heat shock, stress)",
+        "color": "red",
+        "arrows_in": []
+       },
+       {
+        "cell": "c76",
+        "label_cell": "c77",
+        "text": "Sleep-loss genes that go down not scored",
+        "color": "red",
+        "arrows_in": []
+       },
+       {
+        "cell": "c78",
+        "label_cell": "c79",
+        "text": "limma camera over all 70 splits on up-panels: {1,2,4,5}, p = 2e-16",
+        "color": "red",
+        "arrows_in": []
+       },
+       {
+        "cell": "c80",
+        "label_cell": "c81",
+        "text": "Answer: 1, 2, 4, 5 ✗",
+        "color": "red",
+        "arrows_in": []
+       }
+      ]
+     },
+     {
+      "kind": "principles",
+      "cell": "c83",
+      "principles": [
+       {
+        "ref": 1,
+        "name": "Score the genes that go down",
+        "origin": "from this problem's round-1 attempt",
+        "text": "When ranking partitions only on genes that go up, also score sleep-loss markers that go down … Check whether these agree with or contradict the top partition."
+       },
+       {
+        "ref": 2,
+        "name": "Re-test a partition dismissed as contamination",
+        "origin": "from this problem's round-1 attempt",
+        "text": "When a clock-gene partition is dismissed as contamination-driven, regress out a contamination marker score and re-rank partitions on clock genes. …"
+       }
+      ]
+     },
+     {
+      "kind": "row",
+      "label": "Round 2",
+      "sublabel": null,
+      "nodes": [
+       {
+        "cell": "c86",
+        "label_cell": "c87",
+        "text": "Load counts",
+        "color": "green",
+        "arrows_in": []
+       },
+       {
+        "cell": "c88",
+        "label_cell": "c89",
+        "text": "Ensembl IDs mapped to symbols with the GTF",
+        "color": "green",
+        "arrows_in": []
+       },
+       {
+        "cell": "c90",
+        "label_cell": "c91",
+        "text": "PCA split {1,2,5,6} vs {3,4,7,8} kept; contamination check planned [2]",
+        "color": "green",
+        "arrows_in": [
+         2
+        ]
+       },
+       {
+        "cell": "c92",
+        "label_cell": "c93",
+        "text": "Activity genes up in {1,2,5,6} (Arc, Fos, Per1/2)",
+        "color": "green",
+        "arrows_in": []
+       },
+       {
+        "cell": "c94",
+        "label_cell": "c95",
+        "text": "Sleep-loss-down genes Cirbp, Rbm3, Dbp lower in {1,2,5,6}: directions agree [1]",
+        "color": "green",
+        "arrows_in": [
+         1
+        ]
+       },
+       {
+        "cell": "c96",
+        "label_cell": "c97",
+        "text": "edgeR and permutation tests support {1,2,5,6}",
+        "color": "green",
+        "arrows_in": []
+       },
+       {
+        "cell": "c98",
+        "label_cell": "c99",
+        "text": "Answer: 1, 2, 5, 6 ✓",
+        "color": "green",
+        "arrows_in": []
+       }
+      ]
+     }
+    ]
+   },
+   "src": {
+    "title": "editorial, condensed from the caption title (paraphrased)",
+    "benchmark": "supplementary.tex, Case studies paragraph 1 (verbatim)",
+    "agent": "caption title, text in parentheses (verbatim)",
+    "problem": "caption, first body sentence (verbatim)",
+    "outcome": "caption; drawio c99 (paraphrased)",
+    "caption": "supplementary.tex \\caption of the figure including figures/supp_case2_hb029.pdf (verbatim, LaTeX markup removed)",
+    "task": "drawio 'Case 2 hb029' c64 (verbatim; full stop after the reference answer dropped)",
+    "legend": "drawio 'Case 2 hb029' footer text (verbatim)",
+    "figure": "drawio 'Case 2 hb029': every block, node text, colour and arrow parsed from the cells (verbatim)"
+   }
+  },
+  {
+   "id": "case3_recffr",
+   "title": "Finding the gene deletion",
+   "benchmark": "BioMysteryBench v11",
+   "agent": "Terminus 2 with Gemini 3.8 Flash",
+   "problem": "The agent must find which C. elegans gene carries a heterozygous knockout, from whole-genome reads.",
+   "outcome": "In round 6, after five rounds of T26H5.8, the agent finds a deletion in alh-2 and gives the reference answer.",
+   "caption": "A principle from another problem finds the gene deletion (Terminus 2 with Gemini 3.8 Flash). The agent must find which C. elegans gene carries a heterozygous knockout, from whole-genome reads. For five rounds it reports a small insertion in T26H5.8. A principle written on another knockout problem asks it to compare each gene's read depth with that of the flanking regions and to look for reads that split at the same point. The agent rejects this principle in round 5 and follows it in round 6, when it finds a deletion in alh-2 and gives the reference answer.",
+   "caption_title": "A principle from another problem finds the gene deletion (Terminus 2 with Gemini 3.8 Flash).",
+   "task": {
+    "question": "Which protein-coding C. elegans gene has a heterozygous knockout in this sample? Provide the gene symbol.",
+    "data": "paired-end whole-genome reads (~16x).",
+    "reference_answer": "alh-2"
+   },
+   "legend": "Green: sound step. Red: a step that led away from the answer, or a missing check. [n]: principle given before that round; the arrow marks the step it changed.",
+   "steps": [
+    {
+     "round": 1,
+     "kind": "attempt",
+     "title": "Round 1, no memory: T26H5.8",
+     "text": "Without memory, the agent aligns the reads, calls small variants and leads with a 14-bp frameshift insertion in T26H5.8 (AD 31/18). It checks depth only as a genome-wide mean and never against flanks. Answer: T26H5.8.",
+     "correct": false,
+     "cells": [
+      "c106",
+      "c109",
+      "c111",
+      "c113",
+      "c115",
+      "c119"
+     ],
+     "src": "drawio 'Case 3 recffr' c106, c109, c111, c113, c115, c119",
+     "paraphrased": true
+    },
+    {
+     "round": "2-5",
+     "kind": "attempt",
+     "title": "Rounds 2-5: the same lead",
+     "text": "In rounds 2-5 the agent keeps its T26H5.8 lead, reinforced by the summary of earlier attempts.",
+     "correct": false,
+     "cells": [
+      "c122",
+      "c129",
+      "c135"
+     ],
+     "src": "drawio 'Case 3 recffr' c122, c129, c135; caption",
+     "paraphrased": true
+    },
+    {
+     "round": 5,
+     "kind": "principle",
+     "title": "Gene body vs flanks, then shared clipped reads",
+     "title_verbatim": true,
+     "text": "Written by the reflection LLM on another knockout problem, without labels, and first given to the agent in round 5.",
+     "correct": null,
+     "principle": "For knockout detection from genome alignments, compare read counts over each gene body against equal-length flanking windows. … Then pull the soft-clipped reads at its edges: an identical clipped sequence shared across many reads indicates a single engineered junction …",
+     "principle_ref": 1,
+     "principle_name": "Gene body vs flanks, then shared clipped reads",
+     "principle_origin": "from another knockout problem; first given in round 5",
+     "principle_src": "drawio 'Case 3 recffr' c121 (verbatim; '…' are the figure's own elisions)",
+     "cells": [
+      "c121"
+     ],
+     "src": "drawio 'Case 3 recffr' c121; caption; supplementary.tex Case studies paragraph 2 ('written without labels by the reflection LLM')",
+     "paraphrased": true
+    },
+    {
+     "round": 5,
+     "kind": "reuse",
+     "title": "Round 5: principle rejected",
+     "text": "The agent rejects principle [1]: 'a heterozygous insertion keeps depth normal'. It does no split-read check at gene edges, and the answer stays T26H5.8.",
+     "correct": false,
+     "principle": "For knockout detection from genome alignments, compare read counts over each gene body against equal-length flanking windows. … Then pull the soft-clipped reads at its edges: an identical clipped sequence shared across many reads indicates a single engineered junction …",
+     "principle_ref": 1,
+     "principle_name": "Gene body vs flanks, then shared clipped reads",
+     "principle_origin": "from another knockout problem; first given in round 5",
+     "principle_src": "drawio 'Case 3 recffr' c121 (verbatim; '…' are the figure's own elisions)",
+     "uses": [
+      1
+     ],
+     "cells": [
+      "c131",
+      "c133",
+      "c135",
+      "c136"
+     ],
+     "src": "drawio 'Case 3 recffr' c131, c133, c135, c136; caption",
+     "paraphrased": true
+    },
+    {
+     "round": 6,
+     "kind": "attempt",
+     "title": "Round 6: T26H5.8 set aside",
+     "text": "In round 6 the agent tests the T26H5.8 lead and sets it aside: its 46x depth comes from duplicated paralogs.",
+     "correct": true,
+     "cells": [
+      "c139",
+      "c146"
+     ],
+     "src": "drawio 'Case 3 recffr' c139, c146",
+     "paraphrased": true
+    },
+    {
+     "round": 6,
+     "kind": "reuse",
+     "title": "Same principle, followed this time",
+     "text": "Given the same principle again, the agent follows it: across all 19,985 genes alh-2 has a body/flank ratio of 0.47, and 14 split reads share one junction, a 1,786-bp deletion in alh-2 (exons 5-6).",
+     "correct": true,
+     "principle": "… compare read counts over each gene body against equal-length flanking windows … pull the soft-clipped reads at its edges …",
+     "principle_ref": 1,
+     "principle_name": "The same principle, given again",
+     "principle_origin": "followed this time",
+     "principle_src": "drawio 'Case 3 recffr' c138 (verbatim; '…' are the figure's own elisions)",
+     "uses": [
+      1
+     ],
+     "cells": [
+      "c138",
+      "c148",
+      "c150",
+      "c153",
+      "c154"
+     ],
+     "src": "drawio 'Case 3 recffr' c138, c148, c150, c153, c154; caption",
+     "paraphrased": true
+    },
+    {
+     "round": 6,
+     "kind": "answer",
+     "title": "Answer: alh-2",
+     "text": "The agent answers alh-2, the reference answer, in the round in which it follows the principle.",
+     "correct": true,
+     "cells": [
+      "c152"
+     ],
+     "src": "drawio 'Case 3 recffr' c152; caption",
+     "paraphrased": true
+    }
+   ],
+   "figure": {
+    "pdf": "/alan-data/jinc/git_chen/DiME_nature_opus_48/figures/supp_case3_recffr.pdf",
+    "blocks": [
+     {
+      "kind": "task",
+      "cell": "c104",
+      "question": "Which protein-coding C. elegans gene has a heterozygous knockout in this sample? Provide the gene symbol.",
+      "data": "paired-end whole-genome reads (~16x).",
+      "reference_answer": "alh-2"
+     },
+     {
+      "kind": "row",
+      "label": "Round 1",
+      "sublabel": "no memory",
+      "nodes": [
+       {
+        "cell": "c108",
+        "label_cell": "c109",
+        "text": "Align reads to WBcel235 (bwa)",
+        "color": "green",
+        "arrows_in": []
+       },
+       {
+        "cell": "c110",
+        "label_cell": "c111",
+        "text": "Small-variant calling (bcftools)",
+        "color": "green",
+        "arrows_in": []
+       },
+       {
+        "cell": "c112",
+        "label_cell": "c113",
+        "text": "Lead: T26H5.8, 14-bp frameshift insertion (AD 31/18)",
+        "color": "red",
+        "arrows_in": []
+       },
+       {
+        "cell": "c114",
+        "label_cell": "c115",
+        "text": "Gene depth checked as a genome-wide mean only; no flank comparison",
+        "color": "red",
+        "arrows_in": []
+       },
+       {
+        "cell": "c116",
+        "label_cell": "c117",
+        "text": "Split-read scan: only repeat or paralog clusters",
+        "color": "red",
+        "arrows_in": []
+       },
+       {
+        "cell": "c118",
+        "label_cell": "c119",
+        "text": "Answer: T26H5.8 ✗",
+        "color": "red",
+        "arrows_in": []
+       }
+      ]
+     },
+     {
+      "kind": "principles",
+      "cell": "c121",
+      "principles": [
+       {
+        "ref": 1,
+        "name": "Gene body vs flanks, then shared clipped reads",
+        "origin": "from another knockout problem; first given in round 5",
+        "text": "For knockout detection from genome alignments, compare read counts over each gene body against equal-length flanking windows. … Then pull the soft-clipped reads at its edges: an identical clipped sequence shared across many reads indicates a single engineered junction …"
+       }
+      ]
+     },
+     {
+      "kind": "row",
+      "label": "Rounds 2-5",
+      "sublabel": null,
+      "nodes": [
+       {
+        "cell": "c124",
+        "label_cell": "c125",
+        "text": "Align reads",
+        "color": "green",
+        "arrows_in": []
+       },
+       {
+        "cell": "c126",
+        "label_cell": "c127",
+        "text": "Small-variant calling",
+        "color": "green",
+        "arrows_in": []
+       },
+       {
+        "cell": "c128",
+        "label_cell": "c129",
+        "text": "Lead: T26H5.8, reinforced by the summary of earlier attempts",
+        "color": "red",
+        "arrows_in": []
+       },
+       {
+        "cell": "c130",
+        "label_cell": "c131",
+        "text": "Round 5: principle [1] rejected ('a heterozygous insertion keeps depth normal')",
+        "color": "red",
+        "arrows_in": [
+         1
+        ]
+       },
+       {
+        "cell": "c132",
+        "label_cell": "c133",
+        "text": "No split-read check at gene edges",
+        "color": "red",
+        "arrows_in": []
+       },
+       {
+        "cell": "c134",
+        "label_cell": "c135",
+        "text": "Answer: T26H5.8 ✗ (rounds 2-5)",
+        "color": "red",
+        "arrows_in": []
+       }
+      ]
+     },
+     {
+      "kind": "principles",
+      "cell": "c138",
+      "principles": [
+       {
+        "ref": 1,
+        "name": "The same principle, given again",
+        "origin": "followed this time",
+        "text": "… compare read counts over each gene body against equal-length flanking windows … pull the soft-clipped reads at its edges …"
+       }
+      ]
+     },
+     {
+      "kind": "row",
+      "label": "Round 6",
+      "sublabel": null,
+      "nodes": [
+       {
+        "cell": "c141",
+        "label_cell": "c142",
+        "text": "Align reads",
+        "color": "green",
+        "arrows_in": []
+       },
+       {
+        "cell": "c143",
+        "label_cell": "c144",
+        "text": "Small-variant calling",
+        "color": "green",
+        "arrows_in": []
+       },
+       {
+        "cell": "c145",
+        "label_cell": "c146",
+        "text": "T26H5.8 tested and set aside: 46x depth from duplicated paralogs",
+        "color": "green",
+        "arrows_in": []
+       },
+       {
+        "cell": "c147",
+        "label_cell": "c148",
+        "text": "All 19,985 genes, body vs equal-length flanks: alh-2 body/flank 0.47 [1]",
+        "color": "green",
+        "arrows_in": [
+         1
+        ]
+       },
+       {
+        "cell": "c149",
+        "label_cell": "c150",
+        "text": "14 split reads share one junction: 1,786-bp deletion in alh-2, exons 5-6 [1]",
+        "color": "green",
+        "arrows_in": [
+         1
+        ]
+       },
+       {
+        "cell": "c151",
+        "label_cell": "c152",
+        "text": "Answer: alh-2 ✓",
+        "color": "green",
+        "arrows_in": []
+       }
+      ]
+     }
+    ]
+   },
+   "src": {
+    "title": "editorial, condensed from the caption title (paraphrased)",
+    "benchmark": "supplementary.tex, Case studies paragraph 1 (verbatim)",
+    "agent": "caption title, text in parentheses (verbatim)",
+    "problem": "caption, first body sentence (verbatim)",
+    "outcome": "caption; drawio c135, c152 (paraphrased)",
+    "caption": "supplementary.tex \\caption of the figure including figures/supp_case3_recffr.pdf (verbatim, LaTeX markup removed)",
+    "task": "drawio 'Case 3 recffr' c104 (verbatim; full stop after the reference answer dropped)",
+    "legend": "drawio 'Case 3 recffr' footer text (verbatim)",
+    "figure": "drawio 'Case 3 recffr': every block, node text, colour and arrow parsed from the cells (verbatim)"
+   }
+  }
+ ]
+}
