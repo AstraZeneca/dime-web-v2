@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<style>html { color-scheme: only light; background: #faf9f5; }</style>
+<title>DiME — memory that lets AI agents keep improving</title>
+<meta name="description" content="DiME is a memory system that lets AI agents keep improving from their own experience, without being told the answers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' role='img' aria-label='DiME'%3E%3Cpath d='M37.03,18.19 L37.72,18.35 L38.42,18.54 L39.11,18.77 L39.79,19.03 L40.47,19.33 L41.13,19.66 L41.78,20.03 L42.42,20.43 L43.04,20.86 L43.65,21.33 L44.23,21.83 L44.80,22.36 L45.34,22.92 L45.86,23.51 L46.35,24.13 L46.81,24.77 L47.25,25.45 L47.66,26.15 L48.03,26.87 L48.37,27.61 L48.67,28.38 L48.94,29.16 L49.18,29.97 L49.37,30.79 L49.53,31.62 L49.64,32.46 L49.72,33.32 L49.75,34.18 L49.74,35.05 L49.69,35.92 L49.60,36.80 L49.46,37.67 L49.28,38.55 L49.06,39.42 L48.79,40.28 L48.48,41.13 L48.12,41.98 L47.72,42.81 L47.28,43.62 L46.80,44.42 L46.27,45.19 L45.71,45.95 L45.10,46.68 L44.46,47.39 L43.78,48.06 L43.06,48.71 L42.31,49.33 L41.52,49.91 L40.70,50.45 L39.85,50.96 L38.98,51.43 L38.07,51.86 L37.14,52.25 L36.19,52.59 L35.21,52.89 L34.22,53.14 L33.21,53.34 L32.19,53.50 L31.15,53.61 L30.10,53.66 L29.05,53.67 L27.99,53.62 L26.93,53.52 L25.87,53.37 L24.81,53.17 L23.76,52.92 L22.72,52.61 L21.68,52.25 L20.66,51.84 L19.66,51.38 L18.67,50.86 L17.70,50.30 L16.76,49.69 L15.84,49.03 L14.96,48.32 L14.10,47.56 L13.28,46.76 L12.49,45.92 L11.74,45.03 L11.03,44.11 L10.36,43.14 L9.74,42.15 L9.16,41.11 L8.63,40.05 L8.15,38.95 L7.73,37.83 L7.35,36.68 L7.03,35.51 L6.77,34.32 L6.56,33.11 L6.41,31.89 L6.32,30.65 L6.29,29.41 L6.32,28.16 L6.41,26.91 L6.56,25.66 L6.78,24.41 L7.05,23.16 L7.39,21.93 L7.78,20.71 L8.24,19.50 L8.76,18.31 L9.34,17.14 L9.98,16.00 L10.67,14.88 L11.42,13.79 L12.23,12.74 L13.09,11.72 L14.00,10.74 L14.97,9.80 L15.98,8.91 L17.04,8.06 L18.14,7.25 L19.29,6.51 L20.48,5.81 L21.70,5.17 L22.96,4.58 L24.25,4.06 L25.57,3.60 L26.92,3.19 A4.75,4.75 0 0 1 28.57,12.55 L27.65,12.79 L26.75,13.08 L25.87,13.40 L25.00,13.77 L24.16,14.18 L23.34,14.63 L22.54,15.11 L21.77,15.63 L21.03,16.19 L20.32,16.78 L19.64,17.40 L18.99,18.05 L18.38,18.73 L17.80,19.44 L17.26,20.17 L16.76,20.92 L16.29,21.70 L15.86,22.49 L15.48,23.31 L15.13,24.13 L14.82,24.97 L14.56,25.82 L14.34,26.69 L14.16,27.55 L14.03,28.42 L13.93,29.30 L13.88,30.18 L13.87,31.05 L13.91,31.92 L13.98,32.79 L14.10,33.65 L14.25,34.49 L14.45,35.33 L14.69,36.16 L14.96,36.97 L15.28,37.76 L15.63,38.53 L16.01,39.29 L16.43,40.02 L16.89,40.73 L17.37,41.41 L17.89,42.07 L18.43,42.69 L19.01,43.29 L19.61,43.86 L20.23,44.40 L20.88,44.91 L21.55,45.38 L22.24,45.82 L22.94,46.22 L23.66,46.58 L24.40,46.91 L25.15,47.21 L25.91,47.46 L26.68,47.68 L27.45,47.86 L28.23,48.00 L29.02,48.10 L29.80,48.17 L30.58,48.19 L31.36,48.18 L32.14,48.13 L32.91,48.05 L33.67,47.92 L34.43,47.76 L35.17,47.57 L35.90,47.34 L36.61,47.08 L37.31,46.78 L37.99,46.45 L38.65,46.09 L39.29,45.70 L39.90,45.28 L40.50,44.84 L41.07,44.36 L41.61,43.87 L42.13,43.34 L42.61,42.80 L43.07,42.24 L43.50,41.65 L43.90,41.05 L44.27,40.43 L44.61,39.80 L44.91,39.16 L45.18,38.50 L45.42,37.84 L45.63,37.16 L45.80,36.48 L45.93,35.80 L46.04,35.11 L46.11,34.42 L46.14,33.74 L46.14,33.05 L46.11,32.37 L46.05,31.69 L45.95,31.02 L45.82,30.36 L45.66,29.71 L45.47,29.07 L45.25,28.45 L45.00,27.84 L44.73,27.24 L44.42,26.66 L44.09,26.10 L43.73,25.56 L43.35,25.04 L42.95,24.55 L42.52,24.07 L42.08,23.62 L41.61,23.19 L41.13,22.79 L40.63,22.42 L40.11,22.07 L39.59,21.75 L39.04,21.46 L38.49,21.19 L37.93,20.96 L37.36,20.76 L36.79,20.58 L36.21,20.44 A1.20,1.20 0 0 1 37.03,18.19 Z' fill='%23005B67'/%3E%3Cline x1='32.00' y1='32.50' x2='40.75' y2='26.87' stroke='%235b9aa2' stroke-width='1.7' stroke-linecap='round'/%3E%3Cline x1='32.00' y1='32.50' x2='34.53' y2='44.43' stroke='%235b9aa2' stroke-width='1.7' stroke-linecap='round'/%3E%3Cline x1='32.00' y1='32.50' x2='17.08' y2='30.06' stroke='%235b9aa2' stroke-width='1.7' stroke-linecap='round'/%3E%3Ccircle cx='40.75' cy='26.87' r='2.2' fill='%233b7f86' /%3E%3Ccircle cx='34.53' cy='44.43' r='2.6' fill='%233b7f86' /%3E%3Ccircle cx='17.08' cy='30.06' r='3.0' fill='%233b7f86' /%3E%3Ccircle cx='32.00' cy='32.50' r='5.2' fill='%23830051' /%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="#top"><span class="brand-mark"></span><span class="brand-name">DiME</span></a>
+  <div class="nav-links">
+    <a href="#problem">Problem</a><a href="#how">How it works</a><a href="#cases">Case studies</a><a href="#results">Results</a>
+    <a href="#science">Crohn's disease</a><a href="#paper">Paper</a><a class="nav-cta" href="explore/">Explore the memory</a>
+  </div>
+</nav>
+
+<!-- 0 HERO -->
+<header class="hero" id="top">
+  <canvas id="hero-graph" aria-hidden="true"></canvas>
+  <div class="hero-veil"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">Distilled Memory Evolution</p>
+    <h1>DiME: Memory that lets AI agents keep improving, <em>without being told the answers.</em></h1>
+    <p class="lede">DiME learns from the agent's own experience. It distils each attempt into reusable methods and checks and keeps only what holds up, so the same model gets better, on benchmarks and in real Crohn's disease research.</p>
+    <div class="buttons">
+      <a class="btn primary" href="explore/">Explore the memory</a>
+      <a class="btn" href="#how">See how it works</a>
+      <a class="btn" href="#paper">Read the paper</a>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <div class="band" role="group" aria-label="Live figures from the run being animated">
+      <div class="band-acc"><span class="lab">accuracy, no labels</span><b id="ro-acc">68%</b></div>
+      <div class="band-chart"><svg id="ro-spark" viewBox="0 0 660 170" aria-hidden="true"></svg></div>
+      <div class="band-n"><b id="ro-p">0</b><span class="lab">principles in memory</span></div>
+      <div class="band-n"><b id="ro-s">13,721</b><span class="lab">context items seen</span></div>
+    </div>
+    <div class="hero-cap"><p>A real DiME run on BixBench-Verified-50 · <span class="hover-only">hover a node · </span><a href="explore/">open in the explorer</a></p>
+      <div class="hero-ctl"><button class="graph-btn" id="hero-play" aria-label="Pause">❚❚ Pause</button><input class="graph-scrub" id="hero-scrub" type="range" min="0" max="1000" value="0" aria-label="Round"></div></div>
+  </div>
+</header>
+
+<!-- 1 PROBLEM -->
+<section id="problem">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The problem</p>
+      <h2>In science, the answer comes late.</h2>
+      <p class="lede">An analysis can look right and still be wrong, and checking it is slow, costly and often noisy. So what should an AI agent learn from?</p>
+    </div>
+    <div class="card prob-fig"><svg id="prob" role="img" aria-label="Three analyses: annotating cells, finding a signal in tissue, nominating drug targets, none with an answer key. A plausible mistake in the first carries into the next two; validation comes years later."></svg></div>
+  </div>
+</section>
+
+<!-- 2 HOW IT WORKS -->
+<section id="how" class="tight">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">How DiME works</p>
+      <h2>Research experience in, reusable methodology out.</h2>
+      <p class="lede">One round of the loop, then all 24 rounds at speed.</p>
+    </div>
+    <div class="card story"><svg id="story-explain" role="img" aria-label="Animation of one round of the DiME loop: attempt, score evidence, distil, curate memory, reuse; the accuracy of Claude Opus 5.5 on BioMysteryBench climbs over 24 rounds to 85.6%."></svg>
+      <div class="story-ctl" id="se-ctl"></div></div>
+    <p class="eyebrow" style="margin-top:34px">Two real principles from the memory</p>
+    <div class="lessons" id="lesson-cards"></div>
+    <p class="noweights"><b>No model weights change.</b> Every principle is readable, traceable and removable.
+      <a class="more" href="#paper">Methods in the paper</a></p>
+  </div>
+</section>
+
+<!-- 2a CASE STUDIES -->
+<section id="cases" class="tight">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Case studies</p>
+      <h2>Watch a principle change an answer.</h2>
+      <p class="lede">Three BioMysteryBench problems from the paper, round by round. Click through to see what the agent learned and where it changed the work.</p>
+    </div>
+    <div class="card cs" id="cs-root" tabindex="0">
+      <div class="cs-tabs"></div>
+      <svg class="cs-svg" role="img" aria-label="A case study, step by step"></svg>
+      <div class="cs-ctl"></div>
+      <div class="cs-cap" aria-live="polite"></div>
+    </div>
+    <p class="fine">Teal: a sound step. Red: a wrong step or a missing check. Principles were written by the model without the answer. From the paper's Supplementary case studies.</p>
+  </div>
+</section>
+
+<!-- 2b EXPLORE -->
+<section id="explore" class="tight">
+  <div class="wrap">
+    <div class="card explore2">
+      <div class="ex2-text">
+        <p class="eyebrow">Look inside</p>
+        <h2>Explore the memory.</h2>
+        <p class="lede">Every principle DiME wrote, round by round, with the evidence behind it.</p>
+        <div class="seg ex2-tabs" role="tablist" aria-label="Which memory"><button role="tab" class="on" data-b="bmb">BioMysteryBench</button><button role="tab" data-b="bix">BixBench</button></div>
+        <p class="ex2-note" id="ex2-note"></p>
+        <div class="buttons" style="justify-content:flex-start;margin-top:18px"><a class="btn primary" id="ex2-full" href="explore/#bmb">Explore the full memory →</a></div>
+      </div>
+      <canvas id="explore-live" role="img" aria-label="The BioMysteryBench memory growing over 24 rounds"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- 3 RESULTS -->
+<section id="results">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Results</p>
+      <h2>The same model keeps getting better.</h2>
+      <p class="lede">On BioMysteryBench, DiME never sees a correct answer and the model never changes.</p>
+    </div>
+    <div class="card fig reveal">
+      <div class="fig-head"><h3>Past the leaderboard</h3>
+        <p>BioMysteryBench: 90 open-ended bioinformatics problems with real data. Round 0 is each model's leaderboard value.</p></div>
+      <div class="story"><svg id="story-results" role="img" aria-label="Accuracy over 24 rounds: Claude Opus 5.5 with DiME rises from 79.3% to 85.6%, above the best leaderboard entry of 83.7%; DeepSeek V4.1 Flash with DiME rises from 67.8% to 76.7%."></svg>
+        <div class="story-ctl" id="sr-ctl"></div></div>
+      <p class="fig-note">For DeepSeek, Claude Opus 5.5 writes the principles. Leaderboard values from Vals.ai. Paper Fig. 1c.</p>
+    </div>
+    <div class="card fig reveal">
+      <div class="fig-head fig-head-row"><div><h3>Six more benchmarks</h3>
+        <p>Against no memory, ACE and ReasoningBank. Error bars: 95% CI.</p></div>
+        <div class="seg" role="group" aria-label="Measure"><button class="on" data-m="acc">Accuracy</button><button data-m="cost">Cost per correct answer</button></div></div>
+      <div class="f2a-g"><div class="g-t">Agentic biology · <b>no labels</b></div><div class="f2a-row" id="f2a-1"></div></div>
+      <div class="f2a-g"><div class="g-t">Reasoning and knowledge · labels after each answer, for every method</div><div class="f2a-row" id="f2a-2"></div></div>
+      <p class="fig-note">AzBioBench is internal and unreleased. Paper Fig. 2a.</p>
+    </div>
+    <div class="card fig reveal">
+      <div class="fig-head"><h3>Six agent set-ups improve</h3>
+        <p>The 17 hardest BioMysteryBench problems, rounds 1–9 (harness: the agent's toolkit).</p></div>
+      <div class="f2b-grid" id="f2b"></div>
+      <p class="fig-note">Paper Fig. 2b.</p>
+    </div>
+    <div class="card fig reveal">
+      <div class="fig-head"><h3>Memory that travels</h3>
+        <p>Change in accuracy (points) when memory moves to another set-up (left) or another data split (right). Outlined: a memory on its own set-up or split.</p></div>
+      <div class="f2cd"><svg id="f2c" class="pf"></svg><svg id="f2d" class="pf"></svg></div>
+      <p class="fig-note">K+D K-Dense + DeepSeek V4 Flash · T+D Terminus 2 + DeepSeek V4 Flash · C+S Claude Code + Sonnet 5.5 · T+S Terminus 2 + Sonnet 5.5 · T+G Terminus 2 + GPT-6 Sol · C+O Claude Code + Opus 5.5. Splits S1–S5: five random splits, averaged over five benchmarks. Off-diagonal cells are single runs. Paper Fig. 2c, d.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 CURATION -->
+<section id="curation" class="tight">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Why curation matters</p>
+      <h2>Keeping every principle does not help. Curating them does.</h2>
+    </div>
+    <div class="card fig reveal">
+      <div class="fig-head"><h3>DiME with and without curation</h3>
+        <p>Same agent and learner, 458 tasks from five benchmarks, 30 rounds, no answers. Without curation, every principle is kept.</p></div>
+      <div class="cur2"><svg id="f3e" class="pf"></svg><svg id="f3m" class="pf"></svg></div>
+      <p class="fig-note">Without curation, accuracy stays at the no-memory level, 8.4 points below DiME (95% CI 6.2–10.7), and the memory grows 27 times larger. DiME's accuracy uses the answers its memory keeps. Paper Fig. 3e–g.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 CROHN'S -->
+<section id="science">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Real science</p>
+      <h2>From practice tutorials to Crohn's disease research.</h2>
+      <p class="lede">The same agent, using what it learned, works on tasks built from a published <i>Nature</i> study of Crohn's disease fistulae.</p>
+    </div>
+    <div class="chapters">
+      <div class="card chapter reveal">
+        <div><div class="n">1</div><h3>It learns from public tutorials.</h3><p>Single-cell and spatial practice tasks on public data, unrelated to Crohn's disease: 102 tutorials, no answers given.</p></div>
+        <div class="tut-wrap"><div class="tut-grid" id="tut-grid" aria-label="102 tutorials; hover or tap a square to read it"></div><div class="tut-tip" id="tut-tip" hidden></div>
+          <p class="small" style="margin-top:10px"><i class="dot" style="background:var(--dime);border-radius:2px"></i>102 tutorials &nbsp; <i class="dot tut-key"></i>principles used in the Crohn's work &nbsp; · hover a square</p></div>
+      </div>
+      <div class="card chapter reveal">
+        <div><div class="n">2</div><h3>It annotates unseen disease tissue.</h3><p>1.86 million cells, with principles from the tutorials and its own earlier attempts. Without principles, the agent produced no annotation; with DiME, its labels matched the experts' for 61.4% of cells.</p></div>
+        <figure class="tissue-fig"><img src="assets/img/crohns_tissue_dime_vs_expert_v2.jpg" alt="Cell types in one Crohn's disease tissue section, labelled by DiME (left) and by a human expert (right)" loading="lazy">
+          <div class="tissue-legend" aria-label="Cell-type colours"><span><i style="background:#9e2828"></i>epithelium</span><span><i style="background:#9e5128"></i>fibroblasts</span><span><i style="background:#9e7b28"></i>FAS</span><span><i style="background:#979e28"></i>muscularis</span><span><i style="background:#6d9e28"></i>pericytes</span><span><i style="background:#449e28"></i>endothelium</span><span><i style="background:#289e35"></i>lymphatics</span><span><i style="background:#289e5f"></i>T cells</span><span><i style="background:#289e89"></i>B cells</span><span><i style="background:#28899e"></i>plasma</span><span><i style="background:#285f9e"></i>macrophages</span><span><i style="background:#68829e"></i>DCs</span><span><i style="background:#28359e"></i>mast</span><span><i style="background:#44289e"></i>neutrophils</span><span><i style="background:#6d289e"></i>glia</span><span><i style="background:#97289e"></i>neurons</span><span><i style="background:#626262"></i>erythroid*</span><span><i style="background:#383838"></i>platelets*</span></div>
+          <figcaption>One of 19 tissue sections, coloured by cell type. *No expert label for this type. Paper Fig. 4f.</figcaption></figure>
+      </div>
+      <div class="card chapter reveal">
+        <div><div class="n">3</div><h3>It names candidate drug targets.</h3><p>Its five top-ranked candidates, each in the cell type where DiME found the change (fistula against healthy tissue).</p></div>
+        <svg class="chart" id="c-targets"></svg>
+      </div>
+      <div class="card chapter reveal">
+        <div><div class="n">4</div><h3>It checks them in more than 3,000 patients.</h3><p>In the independent IBD Plexus cohort, three of the five are higher in fistulising disease than in normal-looking gut tissue.</p>
+          <div class="badge"><b>67%</b><span>of blind judgements by four authors of the original study preferred DiME's interpretations to those of the same agent without DiME.</span></div></div>
+        <svg class="chart" id="c-cohort"></svg>
+      </div>
+    </div>
+    <p class="fine">Candidate targets, not validated treatments. Each comparison is a single run. <a class="more" href="#paper">Results 4–5 in the paper</a></p>
+  </div>
+</section>
+
+<!-- 7 VIDEO + PAPER -->
+<section id="video" class="tight">
+  <div class="wrap">
+    <p class="eyebrow">In 90 seconds, with narration</p>
+    <div class="video-box" id="video-box">
+      <video controls playsinline preload="none" poster="assets/video/dime_video_169_poster_v7.jpg" aria-label="DiME explained in 90 seconds, with narration">
+        <source src="assets/video/dime_video_169_voice_v6.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+<section id="paper" class="tight">
+  <div class="wrap">
+    <p class="eyebrow">Paper</p>
+    <h2>Memory-Enabled AI Agents Achieve Continual Improvement in Biomedical Science</h2>
+    <div class="links">
+      <span class="btn primary" aria-disabled="true">Preprint — link at release</span>
+      <span class="btn" aria-disabled="true">Code — with the final version</span>
+      <button class="btn" id="cite-btn">Cite</button>
+    </div>
+    <pre id="bibtex" class="small" hidden style="white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px">@article{jin2026dime,
+  title  = {Memory-Enabled AI Agents Achieve Continual Improvement in Biomedical Science},
+  author = {Jin, Chen and Xu, Kexin and others},
+  year   = {2026},
+  note   = {Preprint}
+}</pre>
+    <p class="authors" id="authors"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Principles shown on this site were written by the model from its own attempts, without the answer; they may be wrong. Benchmark questions and answers appear only in the case studies, as in the paper.<br>
+  AstraZeneca · University of Oxford · Pathos AI · University College London · University of Edinburgh · University of Cambridge</div>
+</footer>
+
+<script src="assets/js/d3.v7.min.js"></script>
+<script src="assets/js/memgraph.js"></script>
+<script src="assets/js/dimegraph.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/paperfigs.js"></script>
+<script src="assets/js/loopstory.js"></script>
+<script src="assets/js/problemviz.js"></script>
+<script src="assets/js/casestudy.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
