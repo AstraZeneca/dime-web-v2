@@ -129,7 +129,7 @@
 
   // 6. candidate targets: spatial log2FC
   const phone = () => innerWidth < 760;              // phones: a narrower frame (larger text) and a two-line axis caption
-  const caption = (s, H, lines) => (phone() ? lines : [lines.join(" ")]).forEach((t, i, a) =>
+  const caption = (s, H, lines, two = false) => (phone() || two ? lines : [lines.join(" ")]).forEach((t, i, a) =>
     s.append("text").attr("x", phone() ? 0 : 70).attr("y", H - 6 - (a.length - 1 - i) * 14).style("font-size", "11px").text(t));
   function targets(el, rows) {
     const s = d3.select(el); s.selectAll("*").remove(); const W = phone() ? 360 : 460, H = phone() ? 234 : 220; svgSize(s, W, H);
@@ -158,7 +158,7 @@
       s.append("text").attr("x", x(Math.max(0, v)) + 6).attr("y", y + 5).attr("class", r.bulk_sig ? "vd" : "")
         .text(r.bulk_sig ? `${v.toFixed(1)} ***` : "not significant");
     });
-    caption(s, H, ["fistulising disease vs normal-looking tissue", "(log₂ fold change), biopsies"]);
+    caption(s, H, ["penetrating disease (closest to fistula) vs normal-looking", "tissue (log₂ fold change), biopsies"], true);
   }
 
   global.DiMECharts = { headline, bench, agents, curation, memsize, targets, cohort };
