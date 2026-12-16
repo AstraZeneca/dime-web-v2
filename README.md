@@ -1,6 +1,6 @@
 # DiME website
 
-The website for the paper *Memory-Enabled AI Agents Achieve Continual Improvement in Biomedical Science*. It is a static site: plain HTML, CSS and JavaScript, with no build step and no
+The website for the paper *Memory Enables Continual Improvement of Biomedical AI Agents*. It is a static site: plain HTML, CSS and JavaScript, with no build step and no
 server code. The animations, graphs and figures are drawn in the browser from the data in `assets/data/`. The only
 pre-rendered media is the narrated video in `assets/video/`.
 
